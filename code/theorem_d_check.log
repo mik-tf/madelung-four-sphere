@@ -1,0 +1,34 @@
+part 1: symbolic
+[held] S1 zonal S^4 equation = hypergeometric equation (c=2, a=1-s, b=s+2): 0.00e+00 (tol 0e+00)
+[held] S1b d/dt(Legendre eq) = zonal S^4 eq for h': 0.00e+00 (tol 0e+00)
+[held] S2 g0 solves the s(s+1)=0 equation: 0.00e+00 (tol 0e+00)
+[held] S3 2|<u,v>|^2 = r r' + x.y: 0.00e+00 (tol 0e+00)
+[held] S3b |x| = |u|^2: 0.00e+00 (tol 0e+00)
+[held] S4 |xi(u)|^2 = a^2: 0.00e+00 (tol 0e+00)
+[held] S4b chordal |xi(u)-xi(v)|^2 = Om Om |u-v|^2: 0.00e+00 (tol 0e+00)
+[held] S4c sin^2 + cos^2 = 1 and 2 a |u|/(R + |u|^2) = sin th: 0.00e+00 (tol 0e+00)
+[held] S5 rho_+ rho_- = 2 (r r' + x.y): 0.00e+00 (tol 0e+00)
+[held] S5b (sqrt rho+ -/+ sqrt rho-)^2/2 = r + r' -/+ sqrt(rho+ rho-): 0.00e+00 (tol 0e+00)
+[held] S6 Hopf average identity, degrees 0..16 (l = 0..8), exact: 0.00e+00 (tol 0e+00)
+[held] S6b (1 - 2H x + H^2)^(-1/2), H = h^2, x = 2c^2-1: Legendre series to h^13: 0.00e+00 (tol 0e+00)
+part 2: numerical
+[held] N1 hypergeometric form = P_s'(-t)/(8 pi sin pi s) (numerical derivative): 1.24e-15 (tol 1e-12)
+[held] N1b g real for all ZR (incl. complex s, ZR < -1/8): max |Im g|: 1.19e-28 (tol 1e-20)
+[held] N2 g ~ 1/(8 pi^2 (1-t)), g' ~ 1/(8 pi^2 (1-t)^2) at 1-t = 1e-12; g' formula: 1.07e-10 (tol 1e-09)
+[held] N3 Funk-Hecke eigenvalues on H_k, k = 0..6, 8 couplings: 3.16e-19 (tol 1e-12)
+[held] N4 cos gamma_a = A + B cos(a - phi) exactly; 1 - c_pm in Hostler variables: 8.88e-16 (tol 1e-12)
+[held] N5 KS: fibre average of |u - e^{ia} v|^-2 = |x - y|^-1: 4.44e-16 (tol 1e-11)
+    ZR=   0.3: closed(A,B) 2.9e-16, direct S^4 / extremes form 3.6e-15
+    ZR=   1.7: closed(A,B) 7.5e-15, direct S^4 / extremes form 9.6e-16
+    ZR=   4.2: closed(A,B) 2.5e-13, direct S^4 / extremes form 4.8e-13
+    ZR= -0.05: closed(A,B) 6.4e-16, direct S^4 / extremes form 1.4e-15
+    ZR=-0.125: closed(A,B) 3.1e-16, direct S^4 / extremes form 4.0e-15
+    ZR=  -0.3: closed(A,B) 1.9e-16, direct S^4 / extremes form 3.4e-15
+    ZR=  -2.0: closed(A,B) 3.3e-16, direct S^4 / extremes form 7.9e-16
+[held] N6 Green's function vs partial-wave sum, 7 couplings incl. ZR = -1/8, -0.3, -2 (complex s): 4.79e-13 (tol 1e-10)
+[held] N7 Z = 0: closed form = elementary form = 1/(4 pi |x - y|): 4.44e-16 (tol 1e-12)
+[held] N8 addition formula Pi_N, N = 1..8, vs explicit eigenfunction sum: 6.62e-13 (tol 1e-09)
+[held] N9 fibre-averaged Gegenbauer = explicit partial waves (Hopf identity), N = 1..8: 1.96e-12 (tol 1e-11)
+[held] N10 normalization of the radial functions read off the addition formula: 4.44e-16 (tol 1e-09)
+[held] N11 Hopf identity, l = 0..20, random c (trapezoid exact for polynomials): 8.69e-15 (tol 1e-11)
+ALL HELD (24/24)

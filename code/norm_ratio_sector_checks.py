@@ -7,7 +7,7 @@
 (b) Section 8: the sectors of circle charge 1 (polynomials of bidegree (p, q), p - q = 1, in z, zbar) of the
     degree-k harmonic polynomials on R^5 = C^2 x R have dimensions 0, 2, 2, 6, 6, 12, 12 for k = 0..6.
 
-Run from the repository root:  OMP_NUM_THREADS=1 nice -n 19 python3 code/p7_extra_checks.py
+Run from the repository root:  OMP_NUM_THREADS=1 nice -n 19 python3 code/norm_ratio_sector_checks.py
 """
 import itertools
 import sys

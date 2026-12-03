@@ -1,0 +1,15 @@
+max |direct extremes - (A -/+ B)|: 7.28677219685725e-06
+  ZR=0.3 sample ref=0.031694852948 closed=0.031694852948
+ZR=0.3: max rel err closed(A,B) 2.32e-16, closed(direct S^4 points) 4.29e-16
+  ZR=1.7 sample ref=-0.0757708066997 closed=-0.0757708066997
+ZR=1.7: max rel err closed(A,B) 2.32e-16, closed(direct S^4 points) 6.30e-16
+  ZR=4.2 sample ref=-0.00013968335991 closed=-0.00013968335991
+ZR=4.2: max rel err closed(A,B) 1.66e-13, closed(direct S^4 points) 1.11e-13
+  ZR=-0.05 sample ref=0.0225375797485 closed=0.0225375797485
+ZR=-0.05: max rel err closed(A,B) 2.35e-16, closed(direct S^4 points) 2.50e-16
+Green max rel error: 1.6595101167067317e-13
+N=1: running max rel err 3.90e-16
+N=2: running max rel err 1.13e-14
+N=3: running max rel err 1.13e-14
+N=4: running max rel err 6.75e-14
+Addition formula max rel error: 6.746791637792675e-14

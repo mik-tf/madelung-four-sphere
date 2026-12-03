@@ -1,10 +1,10 @@
-"""M1 of review-r1 (H2): Demkov-Ostrovsky functions continued to global dS4.
+"""Demkov-Ostrovsky functions continued to global dS4.
 
 Criteria: for N = 1..8, the Remark (de Sitter space) of the paper. Exact arithmetic only (sympy, rationals).
 Conventions: R = a = 1 (the tachyon equation times a^2 carries no a), k = N - 1,
 r = R e^{2 i eta}, w = e^{i eta}, phi = Omega^{-1}(r) * psi_rad(r) * h(omega),
 Omega^{-1} = (1 + r/R)/2, signature (-,+,+,+), (Box + k(k+3)) phi = 0.
-Run: python3 code/ds4_m1.py   (a few seconds on one core)
+Run: python3 code/ds4_de_sitter_check.py   (a few seconds on one core)
 """
 import itertools
 import sympy as sp

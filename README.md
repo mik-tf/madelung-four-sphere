@@ -2,11 +2,11 @@
 
 Author: Michaël Perreault
 
-Version 1.2.0.
+Version 1.2.1, 2026-12-03.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24522163.svg)](https://doi.org/10.5281/zenodo.24522163)
 
-The zero-energy Demkov-Ostrovsky problem for the Tietz field (the n + l Madelung grouping, mu = 1/2) is, through the Kustaanheimo-Stiefel map and stereographic projection, the circle-invariant conformal Laplacian of the round 4-sphere. This explains the group sizes and the Kelvin inversion, shows that the Demkov-Ostrovsky family is a family of spindles that is smooth after the lift exactly at mu = 1/2, and gives the zero-energy Green's function in closed form.
+The zero-energy Demkov-Ostrovsky problem for the Tietz field (the n + l Madelung grouping, mu = 1/2) is, through the Kustaanheimo-Stiefel map and stereographic projection, the circle-invariant conformal Laplacian of the round 4-sphere. This gives a geometric reading of the group sizes and the Kelvin inversion, shows that the Demkov-Ostrovsky family is a family of spindles that is smooth after the lift exactly at mu = 1/2, and gives the zero-energy Green's function in closed form.
 
 - **A.** The lift to the 4-sphere is a bijection onto circle-invariant solutions; the eigenvalues are Z_N = N(N + 1)/(2R); group N has floor((N + 1)/2)^2 states; the Kelvin transform is the pole swap.
 - **B.** The Demkov-Ostrovsky family is a spindle with cone parameter 2 mu; it is smooth iff mu = 1/2.
@@ -33,13 +33,14 @@ It runs every script below and prints PASS or FAIL per prediction (about 3 minut
 | Check | Command | What it checks |
 |---|---|---|
 | Lemmas 1 to 6 and Theorem B | `python3 code/proofs_check.py` | symbolic checks of the lemmas |
-| Circle-invariant harmonic count | `python3 code/p2_enumeration.py` | independent count of circle-invariant harmonics on R^5 |
-| Spindle spectrum | `python3 code/p3_spindle.py` | numerical spindle spectrum against Demkov-Ostrovsky Eq. 25 |
-| Green's function | `python3 code/payoff_green_check.py` | Green's function and addition formula |
-| Scalar curvature | `python3 code/p6_scalar_curvature.py` | symbolic scalar curvature of g_mu |
+| Circle-invariant harmonic count | `python3 code/circle_invariant_count.py` | independent count of circle-invariant harmonics on R^5 |
+| Spindle spectrum | `python3 code/spindle_spectrum.py` | numerical spindle spectrum against Demkov-Ostrovsky Eq. 25 |
+| Green's function | `python3 code/payoff_green_check.py` | Green's function and addition formula; expected output in code/payoff_green_check.log |
+| Theorem D, 24 checks | `python3 code/theorem_d_check.py` | Green's function, Z = 0, complex s, Hopf identity, addition formula; expected output in code/theorem_d_check.log |
+| Scalar curvature | `python3 code/scalar_curvature.py` | symbolic scalar curvature of g_mu |
 | Figure layout | `python3 code/make_figures.py --check` | figure layout check (no overlaps, inside the canvas) |
-| de Sitter remark | `python3 code/ds4_m1.py` | exact check of the de Sitter remark for N = 1 to 8 |
+| de Sitter remark | `python3 code/ds4_de_sitter_check.py` | exact check of the de Sitter remark for N = 1 to 8 |
 
 ## Cite as
 
-Perreault, M. The Demkov-Ostrovsky Madelung model as the circle-invariant conformal Laplacian of the round 4-sphere, version 1.0.1. https://github.com/mik-tf/madelung-four-sphere (DOI: [10.5281/zenodo.24522163](https://doi.org/10.5281/zenodo.24522163) (all versions; v1.0 is [10.5281/zenodo.24522164](https://doi.org/10.5281/zenodo.24522164))). See [CITATION.cff](CITATION.cff).
+Perreault, M. The Demkov-Ostrovsky Madelung model as the circle-invariant conformal Laplacian of the round 4-sphere, version 1.2.1. https://github.com/mik-tf/madelung-four-sphere (DOI: [10.5281/zenodo.24522163](https://doi.org/10.5281/zenodo.24522163) (all versions; v1.0 is [10.5281/zenodo.24522164](https://doi.org/10.5281/zenodo.24522164))). See [CITATION.cff](CITATION.cff).

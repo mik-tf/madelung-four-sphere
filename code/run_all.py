@@ -45,11 +45,11 @@ rows.append(("P3b spindle Lemma 4, DO Eq. 25 symbolic", proofs_ok[4]))
 rows.append(("P4  Kelvin = pole swap, Lemma 6 (sympy)", proofs_ok[6]))
 rows.append(("proofs_check.py exit status", rc == 0))
 
-rc, out = run("p2_enumeration.py")
+rc, out = run("circle_invariant_count.py")
 rows.append(("P2  independent enumeration 1,1,4,4,9,9,16,16,25", rc == 0 and "P2: PASS" in out))
-rc, out = run("p3_spindle.py")
+rc, out = run("spindle_spectrum.py")
 rows.append(("P3  spindle spectrum vs DO Eq. 25 (numerical shooting)", rc == 0 and "P3: PASS" in out))
-rc, out = run("p6_scalar_curvature.py")
+rc, out = run("scalar_curvature.py")
 rows.append(("P6  symbolic scalar curvature", rc == 0 and "P6: PASS" in out))
 rc, out = run("payoff_green_check.py")
 g = maxerr(out, "Green max rel error:")
@@ -62,14 +62,14 @@ rc, out = run("theorem_d_check.py")
 rows.append(("P5b Theorem D full checks (all real Z off the spectrum, Hopf identity, every N)",
              rc == 0 and "ALL HELD (24/24)" in out))
 
-rc, out = run("p7_extra_checks.py")
+rc, out = run("norm_ratio_sector_checks.py")
 rows.append(("P7  norm ratios 4/21, 4/105 (k = 2) and charge-1 sector sizes (sympy)", rc == 0 and "P7: PASS" in out))
 
 rc, out = run("make_figures.py", "--check")
 rows.append(("P8  figure layout check (no overlaps of text with text, lines, arrows, patches; inside canvas)",
              rc == 0 and out.count(": PASS") == 5))
 
-rc, out = run("ds4_m1.py")
+rc, out = run("ds4_de_sitter_check.py")
 rows.append(("P9  de Sitter remark, N = 1..8 (exact sympy)", rc == 0 and "OVERALL PASS" in out))
 
 width = max(len(r[0]) for r in rows)

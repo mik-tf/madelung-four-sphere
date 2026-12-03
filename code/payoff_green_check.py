@@ -31,7 +31,7 @@ def S4(z1, z2):  # unit-sphere point of the stereographic map, |u|^2 = r
     s = np.sqrt(R) * 2 / (R + n)
     return np.array([s * z1.real, s * z1.imag, s * z2.real, s * z2.imag, (n - R) / (n + R)])
 
-def rand_pair(sep=False):  # sep: radii differ by a factor >= 1.5 (radial l-sum converges like ratio^l)
+def rand_pair(sep=False):  # sep: radii differ by a factor > e^0.4 (about 1.49) (radial l-sum converges like ratio^l)
     while True:
         x = rng.normal(size=3); y = rng.normal(size=3)
         x *= np.exp(rng.uniform(-1, 1)) * R / np.linalg.norm(x)

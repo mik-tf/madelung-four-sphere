@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the figures of the paper: figures/fig1..fig5 as PNG (200 dpi) and SVG.
 
-Data come from the existing check scripts (p3_spindle.py, payoff_green_check.py).
+Data come from the existing check scripts (spindle_spectrum.py, payoff_green_check.py).
 Run from anywhere:  OMP_NUM_THREADS=1 nice -n 19 python3 code/make_figures.py
 Every figure goes through check_layout (no text over text, over a line, arrow, marker or
 patch outline, or off the canvas); a violation raises and the exit status is nonzero.
@@ -274,7 +274,7 @@ def fig3():
 
 # ---------------------------------------------------------------- 4 spectrum
 def fig4():
-    from p3_spindle import lowest_roots, do_eq25
+    from spindle_spectrum import lowest_roots, do_eq25
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
     x = np.linspace(0.6, 5.2, 300)
     cols = {1 / 3: TEAL, 1 / 2: BLUE, 2 / 3: ORANGE}
