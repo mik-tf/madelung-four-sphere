@@ -1,0 +1,40 @@
+import MadelungS4
+/-! Axiom audit: every headline theorem must print only propext / Classical.choice / Quot.sound
+(or nothing at all). -/
+#print axioms MadelungS4.hopf_norm
+#print axioms MadelungS4.hopf_x1_invariant
+#print axioms MadelungS4.hopf_x2_invariant
+#print axioms MadelungS4.hopf_x3_invariant
+#print axioms MadelungS4.dpi_kills_orbit
+#print axioms MadelungS4.dpi_norm
+#print axioms MadelungS4.lift_weight
+#print axioms MadelungS4.eigL_factor
+#print axioms MadelungS4.Z_from_eigL
+#print axioms MadelungS4.stereo_conformal
+#print axioms MadelungS4.omega_chart
+#print axioms MadelungS4.kelvin_horizontal
+#print axioms MadelungS4.kelvin_height
+#print axioms MadelungS4.labels_length
+#print axioms MadelungS4.labels_nodup
+#print axioms MadelungS4.mem_labels
+#print axioms MadelungS4.index_identity
+#print axioms MadelungS4.Zmu_half
+#print axioms MadelungS4.gseq_terminates
+#print axioms MadelungS4.gpoly_even_parity
+#print axioms MadelungS4.gpoly_odd_parity
+#print axioms MadelungS4.all_limit_point_iff
+#print axioms MadelungS4.scal_bounded_iff
+#print axioms MadelungS4.spindle_smooth_iff
+#print axioms MadelungS4.cone_smooth_iff
+#print axioms MadelungS4.coulomb_exponent_iff
+#print axioms MadelungS4.kelvin_profile
+#print axioms MadelungS4.kelvinSign_eq
+#print axioms MadelungS4.kelvin_gegenbauer_parity
+#print axioms MadelungS4.stereo_on_sphere
+#print axioms MadelungS4.harmonic_dim
+#print axioms MadelungS4.tInv_closed
+#print axioms MadelungS4.tInv_eq_mult
+#print axioms MadelungS4.mult_values
+#print axioms MadelungS4.Nmu_half
+#print axioms MadelungS4.ladder_algebra
+#print axioms MadelungS4.kappa_ge_one_iff

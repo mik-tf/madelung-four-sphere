@@ -2,7 +2,7 @@
 title: "The Demkov-Ostrovsky Madelung model as the circle-invariant conformal Laplacian of the round 4-sphere"
 description: "The Demkov-Ostrovsky model of the Madelung filling rule is the conformal Laplacian of the round four-sphere, restricted to functions invariant under a circle. This gives a geometric reading of the group sizes 1, 1, 4, 4, 9, 9 and the Kelvin inversion as a swap of two poles, in a model that does not derive real atoms."
 author: "Michaël Perreault"
-date: "2026-12-03"
+date: "2026-12-14"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -12,7 +12,11 @@ date_footer: "YYYY-MM-DD"
 header_title: "The Demkov-Ostrovsky Madelung model on the round 4-sphere"
 ---
 
-**Abstract.** The Madelung $n+l$ rule groups the one-electron levels of the periodic table by the sum $N=n+l$. Demkov and Ostrovsky (1971, 1972) modelled it by a zero-energy Schrödinger problem in the Tietz field, in which the levels with equal $N$ are degenerate; they state that the finite transformations of the symmetry group of their model are unknown. We show that this problem is, through the Kustaanheimo-Stiefel map and stereographic projection, the conformal Laplacian of the round 4-sphere restricted to functions invariant under the Kustaanheimo-Stiefel circle (Theorem A). This gives the spectrum, the group sizes $1,1,4,4,9,9,\dots$ and the Kelvin inversion as the swap of the two poles. The whole Demkov-Ostrovsky family is a family of spindles, smooth exactly for the Coulomb core (Theorem B). For $\mu\ne1$ and $Z\ne0$ the only point symmetries are rotations, reflections and the Kelvin inversion (Theorem C), so the hidden $\mathrm O(4)$, whose finite transformations we do not supply, is not realised by point maps. The zero-energy Green's function has a closed form (Theorem D). We assume the spin factor $2$ and the self-dual field, and we do not derive real atoms. Version 1.2.1 corrects ten statements of version 1.2.0; see the Version history.
+**Abstract.** The Madelung $n+l$ rule groups the one-electron levels of the periodic table by the sum $N=n+l$. Demkov and Ostrovsky (1971, 1972) modelled it by a zero-energy Schrödinger problem in the Tietz field, in which the levels with equal $N$ are degenerate; they state that the finite transformations of the symmetry group of their model are unknown. We show that this problem is, through the Kustaanheimo-Stiefel map and stereographic projection, the conformal Laplacian of the round 4-sphere restricted to functions invariant under the Kustaanheimo-Stiefel circle (Theorem A). This gives the spectrum, the group sizes $1,1,4,4,9,9,\dots$ and the Kelvin inversion as the swap of the two poles. The whole Demkov-Ostrovsky family is a family of spindles, smooth exactly for the Coulomb core (Theorem B). For $\mu\ne1$ and $Z\ne0$ the only point symmetries are rotations, reflections and the Kelvin inversion (Theorem C), so the hidden $\mathrm O(4)$, whose finite transformations we do not supply, is not realised by point maps. The zero-energy Green's function has a closed form (Theorem D). We assume the spin factor $2$ and the self-dual field, and we do not derive real atoms. Version 1.3.0 adds a machine-checked Lean 4 development of the exact algebra behind Theorems A and B; see the Version history.
+
+**Keywords.** Madelung rule; Demkov-Ostrovsky model; conformal Laplacian; round four-sphere; Hopf fibration; Kelvin transform.
+
+*Version 1.3.0, 2026-12-14. DOI: https://doi.org/10.5281/zenodo.24522163 (concept DOI).*
 
 ```{=latex}
 \begingroup\small
@@ -20,11 +24,22 @@ This work is licensed under the Creative Commons Attribution 4.0 International L
 \par\endgroup
 ```
 
+```{=latex}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\renewcommand{\theproposition}{\ensuremath{\Gamma_N}}
+\renewcommand{\thelemma}{G}
+```
+
 # Introduction {#sec.intro}
 
 **The Madelung rule.** In the order in which the subshells of neutral atoms are filled, the subshell with quantum numbers $(n,l)$ comes before $(n',l')$ when $n+l<n'+l'$, and when the sums are equal the one with the smaller $n$ comes first. This is the Madelung $n+l$ rule [27] (also called the Klechkowski rule [28]). It groups the levels into blocks $N=n+l$, $N=1,2,3,\dots$, each containing the pairs $(n,l)$ with $n\ge l+1$ and $n+l=N$ (Figure 1). With the spin factor $2$ the blocks hold $2,2,8,8,18,18,32,32,\dots$ electrons. These are the period lengths $2,8,8,18,18,32,32$ with one extra $2$ at the start; a block ends at an $s$ subshell and a period at a noble gas, so the blocks are not the periods, but the numbers are the same. Hydrogen has no such rule: its levels depend on $n$ alone, and its hidden symmetry is the rotation group $\mathrm{SO}(4)$, found by Fock [3] as the symmetry of free motion on the 3-sphere obtained by stereographic projection of momentum space. Fock's paper is the model for the kind of result proved here: a hidden degeneracy is explained by exhibiting the sphere on which the problem is a spectral problem of a standard operator.
 
 ![(a) The subshells grouped by $N=n+l$, each box as wide as its $2(2l+1)$ states, with the group sizes $\lfloor (N+1)/2\rfloor^2=1,1,4,4,9,9,16,16$ harmonics and $2,2,8,8,18,18,32,32$ states with spin. (b) The period lengths $2,8,8,18,18,32,32$ of the periodic table. The Madelung blocks are not exactly the periods: for example the second period fills $2s$ (block $N=2$) and $2p$ (block $N=3$), so a period is a run of consecutive subshells and not one block.](figures/fig3_madelung_groups.png){width=95%}
+
+<!-- audio-description
+Figure 1 has two panels. Panel (a) is a horizontal stacked bar chart with one row for each N = n + l from 1 to 8; each row is split into coloured boxes for the s, p, d and f subshells, each box as wide as its number of states, and the label beside each row reads 1, 1, 4, 4, 9, 9, 16, 16 harmonics times 2 spin, giving 2, 2, 8, 8, 18, 18, 32, 32 states. For example row 3 holds 3s and 2p, and row 7 holds 7s, 6p, 5d and 4f. Panel (b) is a grey bar chart of the number of elements in each of the 7 periods of the table: 2, 8, 8, 18, 18, 32, 32.
+-->
 
 **The Demkov-Ostrovsky model.** Demkov and Ostrovsky [1] consider the zero-energy Schrödinger equation $\bigl[-\tfrac12\Delta+U_\mu(r)\bigr]\psi=0$ in $\mathbb R^3$ with the family of potentials $U_\mu(r)=-2v/\bigl(r^2R^2[(r/R)^\mu+(R/r)^\mu]^2\bigr)$, $\mu>0$ (their Lenz potentials; we call the family the Lenz family and $-w_\mu^{-1}\Delta$ the Lenz operator), and regard $v$ as the eigenvalue (the coupling constant), which makes it a Sturm problem. For $\mu=1$ this is Maxwell's fish-eye, and the problem is the Laplace equation on a 3-sphere, in which the levels of each group $N$ form an $\mathrm{SO}(4)$ multiplet of dimension $N^2$ as in Fock's treatment of hydrogen. For general $\mu$ the levels are $v_N=R^2\mu^2\bigl(N+\tfrac1{2\mu}\bigr)\bigl(N+\tfrac1{2\mu}-1\bigr)$ with $N=n+(\mu^{-1}-1)l$ [1, Eq. (25)]. The member $\mu=\tfrac12$ gives $N=n+l$, the Madelung grouping, and it is the only member with a bare Coulomb core $U\sim-1/r$ at the nucleus [2, p. 67]; in physical terms it is the Tietz field $V_{\rm T}=-(Z/r)(1+r/R)^{-2}$. Demkov and Ostrovsky show that the problems for rational $\mu$ have $\mathrm{O}(4)$ symmetry, but they do not exhibit the transformations. On page 1086 of [1] they write: "the Sturm problems for all the Lenz potentials with rational $\mu$ have $\mathrm{O}(4)$ symmetry. The infinitesimal operators of the group can be constructed by analogy with the case of the anisotropic oscillator, but the finite transformations of the group are unknown." The case $\mu=\tfrac12$ is not put on a sphere in [1] or [2].
 
@@ -69,16 +84,36 @@ The point $u=0$ is the pole $P_0$ (the nucleus, $r=0$), and $u\to\infty$ is $P_\
 
 ![The round $S^4$ drawn as a two-sphere. The nucleus $P_0$ ($r=0$) and $P_\infty$ ($r=\infty$) are the poles, the inversion sphere $r=R$ is the equator, and the Kelvin inversion $r\mapsto R^2/r$ is the reflection in the equator that swaps the poles.](figures/fig2_s4_picture.png){width=100%}
 
+<!-- audio-description
+Figure 2 shows a shaded sphere standing for the round 4-sphere. The bottom pole is labelled P_0, the nucleus, r = 0, and the top pole is labelled P_infinity, r = infinity. A red equator circle is labelled inversion sphere r = R, theta = pi/2; the lower half is marked r < R and the upper half r > R. A curved two-headed arrow on the left is labelled Kelvin inversion, r maps to R squared over r, which swaps the poles and reflects in the equator.
+-->
+
+In this picture the zero-energy Demkov-Ostrovsky problem lives on the sphere, and Theorem A states the correspondence precisely.
+
 # Theorem A: the $S^4$ reading {#sec.thm-a}
 
 ## Statement {#sec.stmt-thm-a}
 
-**Theorem A.** *Let $V\psi=\sqrt{2/\pi}\;\Omega^{-1}(\psi\circ\pi)$, read as a function on $S^4_a$ through $\xi$.*
+```{=latex}
+\begin{theorem}\label{thm:A}
+```
 
-1. *(Lift.) $V$ is a unitary map from $L^2(\mathbb R^3,w\,dx)$ onto the space $L^2_T(S^4_a)$ of $T$-invariant functions, it maps $D^{1,2}(\mathbb R^3)$ onto $H^1_T(S^4_a)$, and it carries the problem (2.1) to $L\Phi=\lambda\Phi$ on $T$-invariant functions, with $\lambda=2Z$. Both quadratic forms are preserved up to a fixed constant.*
-2. *(Spectrum.) The eigenvalues of (2.1) are exactly $Z_N=N(N+1)/(2R)$, $N=1,2,3,\dots$, and there is no other spectrum.*
-3. *(Groups.) The eigenspace $E_N$ is spanned by the states with labels $(n,l,m)$, $n+l=N$, $n\ge l+1$, $|m|\le l$. Its dimension is $\lfloor (N+1)/2\rfloor^2=1,1,4,4,9,9,\dots$ (Madelung's $n+l$ rule). A degree-$k$ harmonic of $S^4$ has $\mathrm{SO}(4)$ types $j=0,\dots,k$; $T$-invariants exist only for $j=2l$, and $k+1=n+l$.*
-4. *(Inversion.) The Kelvin transform $\psi\mapsto(R/r)\,\psi(R^2x/r^2)$, Demkov and Ostrovsky's inversion symmetry, is the reflection of $S^4_a$ that swaps its two poles (nucleus and infinity). It acts on group $N$ by the scalar $(-1)^{N-1}$.*
+Let $V\psi=\sqrt{2/\pi}\;\Omega^{-1}(\psi\circ\pi)$, read as a function on $S^4_a$ through $\xi$.
+
+1. (Lift.) $V$ is a unitary map from $L^2(\mathbb R^3,w\,dx)$ onto the space $L^2_T(S^4_a)$ of $T$-invariant functions, it maps $D^{1,2}(\mathbb R^3)$ onto $H^1_T(S^4_a)$, and it carries the problem (2.1) to $L\Phi=\lambda\Phi$ on $T$-invariant functions, with $\lambda=2Z$. Both quadratic forms are preserved up to a fixed constant.
+2. (Spectrum.) The eigenvalues of (2.1) are exactly $Z_N=N(N+1)/(2R)$, $N=1,2,3,\dots$, and there is no other spectrum.
+3. (Groups.) The eigenspace $E_N$ is spanned by the states with labels $(n,l,m)$, $n+l=N$, $n\ge l+1$, $|m|\le l$. Its dimension is $\lfloor (N+1)/2\rfloor^2=1,1,4,4,9,9,\dots$ (Madelung's $n+l$ rule). A degree-$k$ harmonic of $S^4$ has $\mathrm{SO}(4)$ types $j=0,\dots,k$; $T$-invariants exist only for $j=2l$, and $k+1=n+l$.
+4. (Inversion.) The Kelvin transform $\psi\mapsto(R/r)\,\psi(R^2x/r^2)$, Demkov and Ostrovsky's inversion symmetry, is the reflection of $S^4_a$ that swaps its two poles (nucleus and infinity). It acts on group $N$ by the scalar $(-1)^{N-1}$.
+
+```{=latex}
+\end{theorem}
+```
+
+<!-- statement
+id: A
+label: PROVED
+-->
+
 
 The Kelvin inversion is the reflection in the equator of Figure 2. The basis functions are explicit. With $n_r=n-l-1$ the number of radial nodes,
 $$
@@ -90,7 +125,7 @@ The pieces are not all new. Items 2 and 3, as grouped, are in [1] and [2]; the s
 
 ## Proof {#sec.proof-thm-a}
 
-The proof has six steps. Independent checks of the formulas used in Steps 4, 5 and 6 are described at the end of this section and in Appendix A.7.
+*Proof of Theorem \ref{thm:A}.* The proof has six steps. Independent checks of the formulas used in Steps 4, 5 and 6 are described at the end of this section and in Appendix A.7.
 
 **Step 1 (the KS lift).** *For $C^2$ functions $f$ on an open set of $\mathbb R^3$,*
 $$
@@ -192,48 +227,76 @@ $$
 $$
 for every $\mu$. The Sturm operator is $A_\mu=-w_\mu^{-1}\Delta$ in $L^2(\mathbb R^3,w_\mu\,dx)$. As in Section 3, the form $q$ on $D^{1,2}(\mathbb R^3)$ defines a self-adjoint realisation of it, the Friedrichs (form) realisation. Put $|u|^2=r$ and
 $$
-\Omega_\mu^2=\frac{4\mu^2R\,\operatorname{sech}^2(\mu\chi)}{|u|^2},\qquad g_\mu^{(4)}=\Omega_\mu^2\,\delta\ \text{ on }\mathbb R^4\setminus\{0\}.
+\Omega_\mu^2=\frac{4\mu^2R\,\mathrm{sech}^2(\mu\chi)}{|u|^2},\qquad g_\mu^{(4)}=\Omega_\mu^2\,\delta\ \text{ on }\mathbb R^4\setminus\{0\}.
 $$
 
-**Theorem B.** *(1) (Lift.) The Kustaanheimo-Stiefel lift of (4.2) is $-\Delta_4F=\lambda\,\Omega_\mu^2F$ with $\lambda=Z/(2\mu^2)$, that is $L_{g^{(4)}_\mu}\Phi=\lambda\Phi$ with $\Phi=F/\Omega_\mu$, where $L_g$ is the conformal Laplacian of $g$.*
+```{=latex}
+\begin{theorem}\label{thm:B}
+```
 
-*(2) (Spindle.) With $\cos\theta=-\tanh(\mu\chi)$, $\theta\in(0,\pi)$ (at $\mu=\tfrac12$ this is $\cos\theta=(R-r)/(R+r)$, the angle from the nucleus of Section 3.2),*
+(1) (Lift.) The Kustaanheimo-Stiefel lift of (4.2) is $-\Delta_4F=\lambda\,\Omega_\mu^2F$ with $\lambda=Z/(2\mu^2)$, that is $L_{g^{(4)}_\mu}\Phi=\lambda\Phi$ with $\Phi=F/\Omega_\mu$, where $L_g$ is the conformal Laplacian of $g$.
+
+(2) (Spindle.) With $\cos\theta=-\tanh(\mu\chi)$, $\theta\in(0,\pi)$ (at $\mu=\tfrac12$ this is $\cos\theta=\tfrac{R-r}{R+r}$, the angle from the nucleus of Section 3.2),
 $$
 g^{(4)}_\mu=R\bigl(d\theta^2+(2\mu)^2\sin^2\theta\;g_{S^3}\bigr).
 $$
-*Near each pole this is the metric cone over a round 3-sphere of radius $2\mu$. The metric extends smoothly across both poles if and only if $\mu=\tfrac12$, where it is the round $S^4_a$. In three dimensions the same weight gives the cone over $S^2$ of radius $\mu$, smooth only for $\mu=1$. At the nucleus, $U_\mu\sim-2vR^{-2-2\mu}r^{2\mu-2}$ is a bare Coulomb core exactly when $\mu=\tfrac12$.*
+Near each pole this is the metric cone over a round 3-sphere of radius $2\mu$. The metric extends smoothly across both poles if and only if $\mu=\tfrac12$, where it is the round $S^4_a$. In three dimensions the same weight gives the cone over $S^2$ of radius $\mu$, smooth only for $\mu=1$. At the nucleus, $U_\mu\sim-2vR^{-2-2\mu}r^{2\mu-2}$ is a bare Coulomb core exactly when $\mu=\tfrac12$.
 
-*(3) (Spectrum.) The spectrum of the Friedrichs realisation is $Z_N=\dfrac{2}{R}\,\mu^2\bigl(N+\tfrac1{2\mu}\bigr)\bigl(N+\tfrac1{2\mu}-1\bigr)$ with $N=n+(\mu^{-1}-1)l$, $n=n_r+l+1$; equivalently $v_N=R^2\mu^2\bigl(N+\tfrac1{2\mu}\bigr)\bigl(N+\tfrac1{2\mu}-1\bigr)$, which is Eq. (25) of [1]. There is no other spectrum.*
+(3) (Spectrum.) The spectrum of the Friedrichs realisation is
+$$
+Z_N=\frac{2}{R}\,\mu^2\Bigl(N+\frac1{2\mu}\Bigr)\Bigl(N+\frac1{2\mu}-1\Bigr),\qquad N=n+(\mu^{-1}-1)l,\quad n=n_r+l+1;
+$$
+equivalently $v_N=R^2\mu^2\bigl(N+\tfrac1{2\mu}\bigr)\bigl(N+\tfrac1{2\mu}-1\bigr)$, which is Eq. (25) of [1]. There is no other spectrum.
 
-*(4) (Self-adjointness.) In the sector of angular momentum $l$ the radial index is $\kappa_l=(2l+1)/(2\mu)$. Both ends of the radial problem are limit point if $\kappa_l\ge1$ and limit circle if $\kappa_l<1$. Hence the minimal operator $A_\mu$ on $C_c^\infty(\mathbb R^3\setminus\{0\})$ has a unique self-adjoint realisation if and only if $\mu\le\tfrac12$. For $\mu>\tfrac12$ the Friedrichs realisation is one valid choice among several.*
+(4) (Self-adjointness.) In the sector of angular momentum $l$ the radial index is $\kappa_l=(2l+1)/(2\mu)$. Both ends of the radial problem are limit point if $\kappa_l\ge1$ and limit circle if $\kappa_l<1$. Hence the minimal operator $A_\mu$ on $C_c^\infty(\mathbb R^3\setminus\{0\})$ has a unique self-adjoint realisation if and only if $\mu\le\tfrac12$. For $\mu>\tfrac12$ the Friedrichs realisation is one valid choice among several.
+
+```{=latex}
+\end{theorem}
+```
+
+<!-- statement
+id: B
+label: PROVED
+-->
+
 
 Figure 3 shows the three cases $\mu<\tfrac12$, $\mu=\tfrac12$, $\mu>\tfrac12$. At $\mu=\tfrac12$ one has $\kappa_l=2l+1\ge1$ in every sector, so the unique realisation is the one of Theorem A and no condition at the nucleus or at infinity is a choice. Thus $\mu=\tfrac12$ is the largest $\mu$ with a unique dynamics, and the only $\mu$ for which the lifted space is a smooth manifold; these two readings agree.
 
 ![Meridian profile of the four-dimensional metric $g^{(4)}_\mu$ of Theorem B: the circumferential radius $2\mu\sin\theta$ against the arc length $\theta$ ($R=1$), for $\mu=1/4,1/2,1$. The dashed lines are the tangent cones at $P_0$. Only $\mu=1/2$ closes up smoothly (slope $1$, a round $S^4$); the others have a cone point at both poles. This is a profile plot, not an isometric embedding.](figures/fig1_spindle.png){width=85%}
 
+<!-- audio-description
+Figure 3 plots the circumferential radius 2 mu sin theta, drawn above and below a horizontal axis, against the arc length theta from 0 at the nucleus P_0 to pi at P_infinity. Three closed spindle-shaped outlines are shown: mu = 1/4 reaching half height 0.5, mu = 1/2 (the round S^4) reaching 1, and mu = 1 reaching 2. Short dashed lines at the left pole show the tangent cones; only the mu = 1/2 outline leaves the pole with slope 1.
+-->
+
 **What is known and what is new.** The planar shadow of the spindle is the optics spindle of Section 1 [6, 7], that is the branched cover $z\mapsto z^\mu$ that Demkov and Ostrovsky mention on page 1086 of [1]. The separation of variables and the Pöschl-Teller reduction in (3) are those of [1] and are reproduced here as a check. To our knowledge, in the sources we could consult, the new part is the doubling of the cone parameter to $2\mu$ by the Kustaanheimo-Stiefel map, the statement "smooth if and only if $\mu=\tfrac12$" for the lifted spindle, and the sector-by-sector classification of the self-adjoint realisations in (4).
 
 ## Proof {#sec.proof-thm-b}
 
+*Proof of Theorem \ref{thm:B}.*
+
 **(1) The lift.** By Step 1 of Section 3.2, $-\Delta\psi=Zw_\mu\psi$ becomes $-\Delta_4F=Z\,W_\mu F$ with $W_\mu=4|u|^2w_\mu(|u|^2)=2R/\bigl(|u|^2\cosh^2(\mu\chi)\bigr)$, and $W_\mu=\Omega_\mu^2/(2\mu^2)$. The covariance law $-\Delta_4(\Omega\Phi)=\Omega^3L_{\Omega^2\delta}\Phi$ holds for every positive conformal factor $\Omega$ in dimension $4$ (Lee and Parker [19, Eq. (2.7)]), which gives the second form.
 
-**(2) The spindle.** Since $\delta=|u|^2(d\tau^2+g_{S^3})$ with $\tau=\ln|u|$, we get $g_\mu^{(4)}=4\mu^2R\,\operatorname{sech}^2(\mu\chi)(d\tau^2+g_{S^3})$ with $\chi=2\tau-\ln R$. For $\cos\theta=-\tanh(\mu\chi)$ one has $\sin\theta=\operatorname{sech}(\mu\chi)$ and $d\theta=2\mu\operatorname{sech}(\mu\chi)\,d\tau$, so the formula for $g_\mu^{(4)}$ follows. As $\theta\to0$ (the pole $P_0$, the nucleus) it is $R(d\theta^2+\theta^2(2\mu)^2g_{S^3})$ up to higher order, the cone over $S^3$ of radius $2\mu$, and the same at $\theta=\pi$. A cone over a round $S^{n-1}$ of radius $\rho\ne1$ with $n\ge3$ is singular at its tip, since its scalar curvature is $(n-1)(n-2)(\rho^{-2}-1)/(R\theta^2)$ to leading order, which is unbounded. At $\rho=1$ the metric $d\theta^2+\sin^2\theta\,g_{S^3}$ is the round $S^4$. So the metric is smooth if and only if $2\mu=1$. The three-dimensional statement is the same computation with $S^2$ and the factor $\operatorname{sech}^2(\mu\chi)(d\chi^2+g_{S^2})$. The Coulomb statement is read off $U_\mu$.
+**(2) The spindle.** Since $\delta=|u|^2(d\tau^2+g_{S^3})$ with $\tau=\ln|u|$, we get $g_\mu^{(4)}=4\mu^2R\,\mathrm{sech}^2(\mu\chi)(d\tau^2+g_{S^3})$ with $\chi=2\tau-\ln R$. For $\cos\theta=-\tanh(\mu\chi)$ one has $\sin\theta=\mathrm{sech}(\mu\chi)$ and $d\theta=2\mu\,\mathrm{sech}(\mu\chi)\,d\tau$, so the formula for $g_\mu^{(4)}$ follows. As $\theta\to0$ (the pole $P_0$, the nucleus) it is $R(d\theta^2+\theta^2(2\mu)^2g_{S^3})$ up to higher order, the cone over $S^3$ of radius $2\mu$, and the same at $\theta=\pi$. A cone over a round $S^{n-1}$ of radius $\rho\ne1$ with $n\ge3$ is singular at its tip, since its scalar curvature is $(n-1)(n-2)(\rho^{-2}-1)/(R\theta^2)$ to leading order, which is unbounded. At $\rho=1$ the metric $d\theta^2+\sin^2\theta\,g_{S^3}$ is the round $S^4$. So the metric is smooth if and only if $2\mu=1$. The three-dimensional statement is the same computation with $S^2$ and the factor $\mathrm{sech}^2(\mu\chi)(d\chi^2+g_{S^2})$. The Coulomb statement is read off $U_\mu$.
 
 **(3) The spectrum.** Separate $F=|u|^{-1}\mathcal W(\tau)h_j(\omega)$ with $h_j$ a degree-$j$ harmonic on $S^3$. In four dimensions $-\Delta_4F=|u|^{-3}[-\mathcal W''+(j+1)^2\mathcal W]h_j$, so with $\sigma=\mu\chi$ and $\kappa=(j+1)/(2\mu)$ the lifted equation is
 $$
--\mathcal W_{\sigma\sigma}+\kappa^2\mathcal W=R\lambda\,\operatorname{sech}^2(\sigma)\,\mathcal W .
+-\mathcal W_{\sigma\sigma}+\kappa^2\mathcal W=R\lambda\,\mathrm{sech}^2(\sigma)\,\mathcal W .
 $$
-This is the Pöschl-Teller problem: $-\partial^2-s(s+1)\operatorname{sech}^2$ has bound states exactly at $-(s-n_r)^2$, $n_r=0,1,\dots$, $n_r<s$, with eigenfunctions $\operatorname{sech}^{s-n_r}(\sigma)\,C^{(s-n_r+1/2)}_{n_r}(\tanh\sigma)$ (we verified by substitution that these solve the equation, so the proof does not rest on the citation [22]). A solution decaying at both ends exists if and only if $R\lambda=s(s+1)$ with $s=\kappa+n_r$. The phase-free sectors have $j=2l$ (Section 3.2, Step 5), so $s=n_r+(2l+1)/(2\mu)$, and
+This is the Pöschl-Teller problem: $-\partial^2-s(s+1)\,\mathrm{sech}^2$ has bound states exactly at $-(s-n_r)^2$, $n_r=0,1,\dots$, $n_r<s$, with eigenfunctions $\mathrm{sech}^{s-n_r}(\sigma)\,C^{(s-n_r+1/2)}_{n_r}(\tanh\sigma)$ (we verified by substitution that these solve the equation, so the proof does not rest on the citation [22]). A solution decaying at both ends exists if and only if $R\lambda=s(s+1)$ with $s=\kappa+n_r$. The phase-free sectors have $j=2l$ (Section 3.2, Step 5), so $s=n_r+(2l+1)/(2\mu)$, and
 $$
 Z=2\mu^2\lambda=\frac{2\mu^2}{R}\,s(s+1).
 $$
 With $N=n_r+1+l/\mu$ one has $N+\tfrac1{2\mu}-1=s$, which gives the formula in (3). That this list is the whole spectrum of the Friedrichs realisation for every $\mu>0$ is the sector and Birman-Schwinger argument of Appendix A.1. Everything there goes through for every $\mu$; only the passage to a smooth compact manifold (Step 3 of Section 3.2) needs $\mu=\tfrac12$. At $\mu=\tfrac12$ the formula is $Z_N=N(N+1)/(2R)$ and $\lambda=2Z$, as in Theorem A.
 
-**(4) Self-adjointness.** The operator $A_\mu$ commutes with rotations, so the minimal operator on $C_c^\infty(\mathbb R^3\setminus\{0\})$ splits into sectors of angular momentum $l$, and the radial equation of sector $l$ is the Pöschl-Teller equation above with $\kappa=\kappa_l$ in the variable $\sigma$ on the whole line, with weight $\operatorname{sech}^2\sigma$ (the same $\kappa$ arises in the three-dimensional separation of [1]). Its solutions behave like $e^{\pm\kappa\sigma}$ at the two ends. In the weighted space $L^2(\operatorname{sech}^2\sigma\,d\sigma)$ the decaying solution is always square integrable, and the growing solution $e^{\kappa\sigma}\operatorname{sech}\sigma\sim e^{(\kappa-1)\sigma}$ is square integrable if and only if $\kappa<1$. So each end is limit circle if $\kappa_l<1$ and limit point if $\kappa_l\ge1$. For $\mu\le\tfrac12$ one has $\kappa_l\ge2l+1\ge1$ in every sector, so every sector is limit point at both ends and the minimal operator is essentially self-adjoint. For $\mu>\tfrac12$ the sector $l=0$ has $\kappa_0=1/(2\mu)<1$, so both ends are limit circle there, and the minimal operator has a family of self-adjoint realisations at each pole. The Friedrichs realisation, with spectrum (3), is the one that selects the "regular solutions which decrease at infinity" of [1], and it is one choice among them. $\qquad\blacksquare$
+**(4) Self-adjointness.** The operator $A_\mu$ commutes with rotations, so the minimal operator on $C_c^\infty(\mathbb R^3\setminus\{0\})$ splits into sectors of angular momentum $l$, and the radial equation of sector $l$ is the Pöschl-Teller equation above with $\kappa=\kappa_l$ in the variable $\sigma$ on the whole line, with weight $\mathrm{sech}^2\,\sigma$ (the same $\kappa$ arises in the three-dimensional separation of [1]). Its solutions behave like $e^{\pm\kappa\sigma}$ at the two ends. In the weighted space $L^2(\mathrm{sech}^2\,\sigma\,d\sigma)$ the decaying solution is always square integrable, and the growing solution $e^{\kappa\sigma}\,\mathrm{sech}\,\sigma\sim e^{(\kappa-1)\sigma}$ is square integrable if and only if $\kappa<1$. So each end is limit circle if $\kappa_l<1$ and limit point if $\kappa_l\ge1$. For $\mu\le\tfrac12$ one has $\kappa_l\ge2l+1\ge1$ in every sector, so every sector is limit point at both ends and the minimal operator is essentially self-adjoint. For $\mu>\tfrac12$ the sector $l=0$ has $\kappa_0=1/(2\mu)<1$, so both ends are limit circle there, and the minimal operator has a family of self-adjoint realisations at each pole. The Friedrichs realisation, with spectrum (3), is the one that selects the "regular solutions which decrease at infinity" of [1], and it is one choice among them. $\qquad\blacksquare$
 
 **Check.** The spindle spectrum is checked against Eq. (25) of [1] by numerical shooting (Figure 4) and symbolically; all held (details in Appendix A.7).
 
 ![The couplings $Z_NR$ against $N$ for $\mu=1/3,1/2,2/3$. The curves are Eq. (25) of Demkov and Ostrovsky [1] (Theorem B, item 3) and the points are the numerical shooting values for $l=0,1$ and $n_r=0,1,2$. At $\mu=1/2$ the couplings are $Z_NR=N(N+1)/2$ at integer $N$.](figures/fig4_spectrum.png){width=85%}
+
+<!-- audio-description
+Figure 4 plots the coupling Z_N R on the vertical axis, from 0 to 16, against N on the horizontal axis, labelled N = n_r + l + 1 + (1/mu - 1) l and running from about 0.6 to 5.2, for three curves: mu = 1/3 (lowest, reaching about 8.5 at N = 5.2), mu = 1/2 (middle) and mu = 2/3 (steepest, leaving the top of the frame near N = 4.1). Filled circles mark numerical values for l = 0 and open squares for l = 1, and every marker sits on its curve. A note in the lower right says that at mu = 1/2 and integer N the coupling is N(N+1)/2, so 1, 3, 6, 10, 15.
+-->
 
 # Theorem C: no point realisations for $\mu$ other than $1$ {#sec.thm-c}
 
@@ -241,7 +304,7 @@ With $N=n_r+1+l/\mu$ one has $N+\tfrac1{2\mu}-1=s$, which gives the formula in (
 
 Let $A_\mu=-w_\mu^{-1}\Delta$ be the Sturm operator of Section 4, and let $g_\mu=w_\mu|dx|^2$ be the metric of the weight, in the form
 $$
-g_\mu=\tfrac R2\,\operatorname{sech}^2(\mu\chi)\,\bigl(d\chi^2+g_{S^2}\bigr),\qquad \chi=\ln(r/R) .
+g_\mu=\tfrac R2\,\mathrm{sech}^2(\mu\chi)\,\bigl(d\chi^2+g_{S^2}\bigr),\qquad \chi=\ln(r/R) .
 $$
 Its scalar curvature is, exactly,
 $$
@@ -254,13 +317,29 @@ A *point symmetry* is a local diffeomorphism $\phi$, defined on a connected open
 * an *exact intertwiner* of $A_\mu$: $A_\mu\bigl(J\,\psi\circ\phi\bigr)=J\,(A_\mu\psi)\circ\phi$ for all $\psi$, which preserves every eigenspace at once;
 * a *fixed-$Z$ point symmetry*: for $Z\ne0$, a linear point symmetry of the single equation $(-\Delta-Zw_\mu)\psi=0$, that is $(-\Delta-Zw_\mu)(J\,\psi\circ\phi)=K\,\bigl((-\Delta-Zw_\mu)\psi\bigr)\circ\phi$ for some function $K$. (We take $Z\ne0$: $Z=0$ is not an eigenvalue of $A_\mu$, and at $Z=0$ the equation is Laplace's and every Möbius map is a point symmetry.)
 
-**Theorem C.** *The two notions (with $Z\ne0$ in the second) give the same group. For every $\mu\ne1$, rational or not, this group is $\mathrm O(3)\times\mathbb Z_2$ (rotations and reflections, and the Kelvin inversion $\chi\mapsto-\chi$). The same holds in Kustaanheimo-Stiefel space: the normaliser of $T$ in the isometries of the four-dimensional spindle (which is $\mathrm O(4)\times\mathbb Z_2$, or $\mathrm O(5)$ at $\mu=\tfrac12$) acts on $\mathbb R^3$ by $\mathrm O(3)\times\mathbb Z_2$ again. The group is intrinsic: it is unchanged under conformally related models, on open subsets and on coverings. For $\mu=1$, $g_1$ is the round $S^3$ and its $\mathrm O(4)$ acts by point maps, the symmetry of the fish-eye.*
+```{=latex}
+\begin{theorem}\label{thm:C}
+```
+
+The two notions (with $Z\ne0$ in the second) give the same group. For every $\mu\ne1$, rational or not, this group is $\mathrm O(3)\times\mathbb Z_2$ (rotations and reflections, and the Kelvin inversion $\chi\mapsto-\chi$). The same holds in Kustaanheimo-Stiefel space: the normaliser of $T$ in the isometries of the four-dimensional spindle (which is $\mathrm O(4)\times\mathbb Z_2$, or $\mathrm O(5)$ at $\mu=\tfrac12$) acts on $\mathbb R^3$ by $\mathrm O(3)\times\mathbb Z_2$ again. The group is intrinsic: it is unchanged under conformally related models, on open subsets and on coverings. For $\mu=1$, $g_1$ is the round $S^3$ and its $\mathrm O(4)$ acts by point maps, the symmetry of the fish-eye.
+
+```{=latex}
+\end{theorem}
+```
+
+<!-- statement
+id: C
+label: PROVED
+-->
+
 
 **Scope.** Theorem C rules out point realisations of the $\mu=1$ kind, that is isometry groups of a conformally flat metric, in position space and in Kustaanheimo-Stiefel space. It does not exclude a Fock-type realisation, that is point maps of another space reached by an integral transform (a momentum-space realisation). That is how the $\mathrm{SO}(4)$ of hydrogen itself acts: its position-space point symmetries are only $\mathrm O(3)$.
 
 The statement is a short isometry computation and we do not claim it as deep. It turns the remark that the planar route has no three-dimensional analogue into a theorem for every $\mu\ne1$.
 
 ## Proof {#sec.proof-thm-c}
+
+*Proof of Theorem \ref{thm:C}.*
 
 *The two notions agree, and the group is the isometry group of $g_\mu$.* The equation $(-\Delta-Zw_\mu)\psi=0$ is the eigenequation $L_{g_\mu}f=Zf$ of the three-dimensional conformal Laplacian of $g_\mu$, with $A_\mu=\omega_\mu^{1/2}L_{g_\mu}\omega_\mu^{-1/2}$ and $w_\mu=\omega_\mu^2$. The principal symbol of a point symmetry forces $\phi$ to be conformal for the flat metric, hence a Möbius map (Liouville's theorem, $n=3$). The first-order terms force $J$ to be proportional to $|\phi'|^{1/2}$. The zero-order term is $Z\bigl(w_\mu-|\phi'|^2\,w_\mu\circ\phi\bigr)=0$, which for $Z\ne0$ forces $w_\mu=|\phi'|^2\,w_\mu\circ\phi$, that is $\phi$ is a local isometry of $g_\mu$. (At $Z=0$ the condition is empty, which is why $Z\ne0$ is assumed.) On the connected domain of $\phi$ Liouville's theorem gives a single Möbius map. Point symmetries of a linear elliptic equation are linear in $\psi$ up to adding solutions, so nothing is lost by taking them linear. In both notions the group is therefore the group of local isometries of $g_\mu$, acting with its conformal weight.
 
@@ -288,41 +367,61 @@ $$
 G_Z(x,y)=\frac\pi R\,\Omega(r)\Omega(r')\;\frac1\pi\int_0^\pi \gamma_s(\alpha+\beta\cos\eta)\,d\eta,\qquad \Omega(r)=\frac2{1+r/R}.\tag{6.1}
 $$
 
-**Theorem D** (Figure 5 shows a numerical comparison). *(i) (Green's function.) For every $f\in L^2(\mathbb R^3,w\,dx)$ and almost every $x$,*
+```{=latex}
+\begin{theorem}\label{thm:D}
+```
+
+(i) (Green's function.) For every $f\in L^2(\mathbb R^3,w\,dx)$ and almost every $x$,
 $$
 \bigl((A-Z)^{-1}f\bigr)(x)=\int_{\mathbb R^3}G_Z(x,y)f(y)\,w(y)\,dy .
 $$
-*For $f\in C_c^\infty(\mathbb R^3)$, $\psi=\int G_Z(\cdot,y)f(y)\,dy$ is the unique solution in $D^{1,2}(\mathbb R^3)$ of $-\Delta\psi-Zw\psi=f$ in the weak sense. $G_Z$ is real, symmetric, finite for $x\ne y$, and $G_Z(x,y)=1/(4\pi|x-y|)+o(|x-y|^{-1})$ as $y\to x\ne0$. For $Z=0$, $G_0(x,y)=1/(4\pi|x-y|)$ exactly.*
+For $f\in C_c^\infty(\mathbb R^3)$, $\psi=\int G_Z(\cdot,y)f(y)\,dy$ is the unique solution in $D^{1,2}(\mathbb R^3)$ of $-\Delta\psi-Zw\psi=f$ in the weak sense. $G_Z$ is real, symmetric, finite for $x\ne y$, and $G_Z(x,y)=1/(4\pi|x-y|)+o(|x-y|^{-1})$ as $y\to x\ne0$. For $Z=0$, $G_0(x,y)=1/(4\pi|x-y|)$ exactly.
 
-*(ii) (Fibre average.) $G_Z$ is $(\pi/R)\,\Omega(r)\Omega(r')$ times the average over the Kustaanheimo-Stiefel fibre of the resolvent kernel $\gamma_s$ of the 4-sphere: for $u\in\pi^{-1}(x)$ and $v\in\pi^{-1}(y)$, the cosine of the geodesic distance on the unit sphere between $\xi(u)/a$ and $\xi(e^{i\eta}v)/a$ is $\alpha+\beta\cos(\eta-\varphi)$ for a phase $\varphi$.*
+(ii) (Fibre average.) $G_Z$ is $(\pi/R)\,\Omega(r)\Omega(r')$ times the average over the Kustaanheimo-Stiefel fibre of the resolvent kernel $\gamma_s$ of the 4-sphere: for $u\in\pi^{-1}(x)$ and $v\in\pi^{-1}(y)$, the cosine of the geodesic distance on the unit sphere between $\xi(u)/a$ and $\xi(e^{i\eta}v)/a$ is $\alpha+\beta\cos(\eta-\varphi)$ for a phase $\varphi$.
 
-*(iii) (Two extreme distances.) $\delta_\pm=\arccos c_\pm$ are the smallest and largest distances between the two fibre circles on the sphere, and for $\beta>0$*
+(iii) (Two extreme distances.) $\delta_\pm=\arccos c_\pm$ are the smallest and largest distances between the two fibre circles on the sphere, and for $\beta>0$
 $$
 G_Z(x,y)=\frac1R\,\Omega(r)\Omega(r')\int_{c_-}^{c_+}\frac{\gamma_s(t)\,dt}{\sqrt{(c_+-t)(t-c_-)}} .
 $$
-*So $G_Z$ depends on $(r,r',\Theta)$ only through $\Omega(r)\Omega(r')$ and $(c_+,c_-)$. In the variables $\rho_\pm=r+r'\pm|x-y|$ of Hostler, $1-c_\pm=\Omega(r)\Omega(r')\bigl(\sqrt{\rho_+}\mp\sqrt{\rho_-}\bigr)^2/(4R)$.*
+So $G_Z$ depends on $(r,r',\Theta)$ only through $\Omega(r)\Omega(r')$ and $(c_+,c_-)$. In the variables $\rho_\pm=r+r'\pm|x-y|$ of Hostler, $1-c_\pm=\Omega(r)\Omega(r')\bigl(\sqrt{\rho_+}\mp\sqrt{\rho_-}\bigr)^2/(4R)$.
 
-*(iv) (Addition formula.) The orthogonal projector $\Pi_N$ onto the group $E_N$ in $L^2(w\,dx)$ has kernel (with $(\Pi_Nf)(x)=\int\Pi_N(x,y)f(y)w(y)dy$), for every $N\ge1$,*
+(iv) (Addition formula.) The orthogonal projector $\Pi_N$ onto the group $E_N$ in $L^2(w\,dx)$ has kernel (with $(\Pi_Nf)(x)=\int\Pi_N(x,y)f(y)w(y)dy$), for every $N\ge1$,
 $$
 \Pi_N(x,y)=\frac{(2N+1)\,\Omega(r)\Omega(r')}{16\pi R^2}\cdot\frac1{2\pi}\int_0^{2\pi}C^{(3/2)}_{N-1}(\cos\delta_\eta)\,d\eta=\sum_{l=0}^{\lfloor (N-1)/2\rfloor}\ \sum_{|m|\le l}\psi_{Nlm}(x)\psi_{Nlm}(y),
 $$
-*for any real orthonormal basis $\psi_{Nlm}=R_{Nl}(r)Y_{lm}(x/r)$ of $E_N$, where $\cos\delta_\eta=\alpha+\beta\cos(\eta-\varphi)$. Explicitly, with $k=N-1$,*
+for any real orthonormal basis $\psi_{Nlm}=R_{Nl}(r)Y_{lm}(x/r)$ of $E_N$, where $\cos\delta_\eta=\alpha+\beta\cos(\eta-\varphi)$. Explicitly, with $k=N-1$,
 $$
 \frac1{2\pi}\int_0^{2\pi}C^{(3/2)}_k(\cos\delta_\eta)\,d\eta=\sum_{l=0}^{\lfloor k/2\rfloor}a_{k,2l}\,(\sin\theta\sin\theta')^{2l}\,C^{(2l+3/2)}_{k-2l}(\cos\theta)\,C^{(2l+3/2)}_{k-2l}(\cos\theta')\,P_l(\cos\Theta),\tag{6.2}
 $$
-*with $a_{k,j}=2^{2j}(k-j)!\,\bigl((3/2)_j\bigr)^2(j+1)/(3)_{k+j}$, and the normalised radial functions are $R_{Nl}=c_{Nl}\,\Omega\,\sin^{2l}\theta\,C^{(2l+3/2)}_{k-2l}(\cos\theta)$ with $c_{Nl}^2=(2N+1)a_{k,2l}/\bigl(4R^2(2l+1)\bigr)$.*
+with $a_{k,j}=2^{2j}(k-j)!\,\bigl((3/2)_j\bigr)^2(j+1)/(3)_{k+j}$, and the normalised radial functions are $R_{Nl}=c_{Nl}\,\Omega\,\sin^{2l}\theta\,C^{(2l+3/2)}_{k-2l}(\cos\theta)$ with $c_{Nl}^2=(2N+1)a_{k,2l}/\bigl(4R^2(2l+1)\bigr)$.
 
-*(v) (Hopf average.) For every $l\ge0$ and every $\varrho\in[-1,1]$, $\frac1{2\pi}\int_0^{2\pi}C^{(1)}_{2l}(\varrho\cos\eta)\,d\eta=P_l(2\varrho^2-1)$ and the average of $C^{(1)}_{2l+1}(\varrho\cos\eta)$ is $0$.*
+(v) (Hopf average.) For every $l\ge0$ and every $\varrho\in[-1,1]$, $\frac1{2\pi}\int_0^{2\pi}C^{(1)}_{2l}(\varrho\cos\eta)\,d\eta=P_l(2\varrho^2-1)$ and the average of $C^{(1)}_{2l+1}(\varrho\cos\eta)$ is $0$.
+
+```{=latex}
+\end{theorem}
+```
+
+<!-- statement
+id: D
+label: PROVED
+-->
+
+Figure 5 shows a numerical comparison of the closed form in Theorem \ref{thm:D} with an independent partial-wave sum.
+
 
 **Remark.** Complex $Z$ off the spectrum works verbatim with any branch of the root; we state the real case.
 
 ![The closed-form Green's function of Theorem D against the independent partial-wave sum along a ray ($ZR=1.7$, $|x|=R$, angle $70^\circ$; $G<0$, so $|G|$ is shown), with the relative error below on a log scale (errors at rounding level are drawn at $10^{-17}$). The shaded band $|y|\approx|x|$ is omitted because the partial-wave sum converges too slowly there.](figures/fig5_green.png){width=85%}
 
+<!-- audio-description
+Figure 5 has two panels sharing a logarithmic horizontal axis |y|/R from about 0.15 to 7 along a ray at 70 degrees from x, with |x| = R. The upper panel shows |G(x,y)| on a log scale falling from about 0.105 to about 0.016: a solid line for the closed form of Theorem D and open circles for the partial-wave sum, which lie on the line. The circles stop between about 0.6 and 1.7, where the partial-wave sum converges too slowly; the solid line continues through that gap, bending smoothly near |y| = R. The lower panel shows on a log scale the relative error between the two at each circle, all between 1e-17 and about 3e-16, with errors at rounding level drawn at 1e-17. In the lower panel only, a grey band from about 0.65 to 1.55 marks the same omitted range and holds no points.
+-->
+
 **What is known and what is new.** Hostler [10] gave the Coulomb Green's function in closed form in the variables $r+r'\pm|x-y|$, and Duru and Kleinert [26] derived it from the Kustaanheimo-Stiefel transformation; (iii) has the same form with the same two variables. For the fish-eye member $\mu=1$ of the same family the Green's function is classical: Demkov and Ostrovsky [1] gave it in closed form in $\mathbb R^3$, from its transformation property under inversions in a family of spheres, Szmytkowski [30] gave it in $\mathbb R^N$ with a generalized Green's function at the exceptional couplings, and Leonhardt [31] and Leonhardt and Philbin [32] used it in two and three dimensions. Lemma G is the case $N=4$ of the resolvent kernel of the Helmholtz operator on $S^N$ [33]. The method here is the standard Kustaanheimo-Stiefel one applied to a new weight, and the novelty is moderate to low: to our knowledge, in the sources we could consult, the closed form (6.1) with its constant, its validity for every real $Z$ off the spectrum, and the addition formula (iv) for each Madelung group have not been stated before. The integral is a one-dimensional integral (an Appell-type function) and is not elementary.
 
 ## Proof {#sec.proof-thm-d}
 
-The proof is condensed here. The long steps are in Appendices A.2, A.3 and A.6.
+*Proof of Theorem \ref{thm:D}.* The proof is condensed here. The long steps are in Appendices A.2, A.3 and A.6.
 
 **Step 1 (the kernel of the sphere).** Let $\nu=s(s+1)$, not in $\{(k+1)(k+2):k\ge0\}$, and $L_1=-\Delta+2$ on the unit $S^4$. Then $(L_1-\nu)^{-1}$ has the zonal kernel $\gamma_s(p\cdot q)$ (Lemma G, Appendix A.2: $\gamma_s$ solves Gauss's equation, has the singularity $1/(8\pi^2(1-t))$ at $t=1$, and gives the eigenvalues $1/((k+1)(k+2)-\nu)$ by the Funk-Hecke formula). On $S^4_a$ the kernel with respect to $dv_a$ is $K_a(p,q)=\gamma_s(p\cdot q/R)/R$; this is the factor $1/R$ of the constant.
 
@@ -352,14 +451,28 @@ Hence $G_Z=\pi\,\Omega(r)\Omega(r')\,\frac1{2\pi}\int_0^{2\pi}K_a(\xi u,\xi(e^{i
 
 # Proposition $\Gamma_N$: the Kelvin-sphere data and the doubling {#sec.prop-gamma}
 
-**Proposition $\Gamma_N$.** *Let $E_N$ be the group of Theorem A, $k=N-1$, $p=\lfloor(N-1)/2\rfloor$. Every element of $E_N$ is, through $V$, a harmonic polynomial of degree $k$ on $\mathbb R^5$ restricted to $S^4_a$ and invariant under $T$, and it is fixed by its Cauchy data on the equator $t=0$ of $S^4_a$, which is the Kelvin sphere $r=R$:*
+```{=latex}
+\begin{proposition}\label{prop:gamma}
+```
 
-* *$N$ odd: $\psi\in E_N$ is fixed by $\psi|_{r=R}$, a function on $S^2$ of degree at most $p$;*
-* *$N$ even: $\psi$ vanishes on $r=R$ and is fixed by its radial derivative there, again a function of degree at most $p$.*
+Let $E_N$ be the group of Theorem A, $k=N-1$, $p=\lfloor(N-1)/2\rfloor$. Every element of $E_N$ is, through $V$, a harmonic polynomial of degree $k$ on $\mathbb R^5$ restricted to $S^4_a$ and invariant under $T$, and it is fixed by its Cauchy data on the equator $t=0$ of $S^4_a$, which is the Kelvin sphere $r=R$:
 
-*The map $\Gamma_N$ from $E_N$ to these data is an $\mathrm{SO}(3)$-equivariant isomorphism, of dimension $(p+1)^2$. Consequently $E_N$ is, as a representation of $\mathrm{SO}(3)$, the hydrogen shell $n=p+1=\lfloor(N+1)/2\rfloor$, so that group $N$ is hydrogen shell $\lfloor (N+1)/2\rfloor$ and each shell appears twice, once for each Kelvin parity $(-1)^{N-1}$. This gives a geometric reading of the doubling $1,1,4,4,9,9,\dots$ within the model; the doubling was described earlier in [15, 17]. The group $\mathrm{SO}(1,3)$ acts on the data by Möbius maps of $S^2$ with conformal weight $p$.*
+* $N$ odd: $\psi\in E_N$ is fixed by $\psi|_{r=R}$, a function on $S^2$ of degree at most $p$;
+* $N$ even: $\psi$ vanishes on $r=R$ and is fixed by its radial derivative there, again a function of degree at most $p$.
 
-*Proof.* A harmonic polynomial on $\mathbb R^5$ is determined by its value and normal derivative on the hyperplane $t=0$ (uniqueness of the harmonic extension). Since the polynomial is homogeneous of degree $k$, its value and $t$-derivative on the hyperplane are fixed by their restrictions to the equator $|y|=a$, and on the equator the $t$-derivative is the derivative along the meridian when the value vanishes (Euler's relation). The reflection $\sigma:t\mapsto-t$ acts on degree $k$ by the parity $(-1)^{k-j}$, so for the type $j=2l$ of Step 5 of Section 3.2 the function is even in $t$ if $k$ is even and odd if $k$ is odd. So for $N$ odd the data is the restriction to $t=0$, and for $N$ even it is the derivative in $t$. These data are $T$-invariant polynomials in $\mathbb R^4$ of degree $2p$, and a $T$-invariant polynomial of degree $2p$ is a polynomial of degree $p$ in the Hopf matrix $zz^\dagger=(r+x\cdot\sigma)/2$, that is a polynomial of degree $p$ on the light cone of $\mathbb R^{1,3}$ in $X=(r,x)$. On the sphere $r=R$ this is a function of degree at most $p$ on $S^2$, of dimension $(p+1)^2$. The map $\Gamma_N$ is injective by uniqueness of the harmonic extension and onto by the dimension count $\dim E_N=(p+1)^2$ (Theorem A, item 3). It is $\mathrm{SO}(3)$-equivariant because the rotations act on both sides in the same way. The space of functions of degree at most $p$ on $S^2$ contains each spin $l=0,\dots,p$ once, which is the content of the hydrogen shell $n=p+1$ under the diagonal $\mathrm{SO}(3)$ (Section 3.3, Notation); and group $N=2n-1$ or $2n$ has $p=n-1$. The polynomials in the Hopf matrix carry the action $X\mapsto g_1Xg_2^T$ of $\mathrm{SL}(2,\mathbb C)\times\mathrm{SL}(2,\mathbb C)$, whose real form $\mathrm{SO}(1,3)$ acts on the data on $r=R$ by Möbius maps. $\qquad\blacksquare$
+The map $\Gamma_N$ from $E_N$ to these data is an $\mathrm{SO}(3)$-equivariant isomorphism, of dimension $(p+1)^2$. Consequently $E_N$ is, as a representation of $\mathrm{SO}(3)$, the hydrogen shell $n=p+1=\lfloor(N+1)/2\rfloor$, so that group $N$ is hydrogen shell $\lfloor (N+1)/2\rfloor$ and each shell appears twice, once for each Kelvin parity $(-1)^{N-1}$. This gives a geometric reading of the doubling $1,1,4,4,9,9,\dots$ within the model; the doubling was described earlier in [15, 17]. The group $\mathrm{SO}(1,3)$ acts on the data by Möbius maps of $S^2$ with conformal weight $p$.
+
+```{=latex}
+\end{proposition}
+```
+
+<!-- statement
+id: GammaN
+label: PROVED
+-->
+
+
+*Proof of Proposition \ref{prop:gamma}.* A harmonic polynomial on $\mathbb R^5$ is determined by its value and normal derivative on the hyperplane $t=0$ (uniqueness of the harmonic extension). Since the polynomial is homogeneous of degree $k$, its value and $t$-derivative on the hyperplane are fixed by their restrictions to the equator $|y|=a$, and on the equator the $t$-derivative is the derivative along the meridian when the value vanishes (Euler's relation). The reflection $\sigma:t\mapsto-t$ acts on degree $k$ by the parity $(-1)^{k-j}$, so for the type $j=2l$ of Step 5 of Section 3.2 the function is even in $t$ if $k$ is even and odd if $k$ is odd. So for $N$ odd the data is the restriction to $t=0$, and for $N$ even it is the derivative in $t$. These data are $T$-invariant polynomials in $\mathbb R^4$ of degree $2p$, and a $T$-invariant polynomial of degree $2p$ is a polynomial of degree $p$ in the Hopf matrix $zz^\dagger=(r+x\cdot\sigma)/2$, that is a polynomial of degree $p$ on the light cone of $\mathbb R^{1,3}$ in $X=(r,x)$. On the sphere $r=R$ this is a function of degree at most $p$ on $S^2$, of dimension $(p+1)^2$. The map $\Gamma_N$ is injective by uniqueness of the harmonic extension and onto by the dimension count $\dim E_N=(p+1)^2$ (Theorem A, item 3). It is $\mathrm{SO}(3)$-equivariant because the rotations act on both sides in the same way. The space of functions of degree at most $p$ on $S^2$ contains each spin $l=0,\dots,p$ once, which is the content of the hydrogen shell $n=p+1$ under the diagonal $\mathrm{SO}(3)$ (Section 3.3, Notation); and group $N=2n-1$ or $2n$ has $p=n-1$. The polynomials in the Hopf matrix carry the action $X\mapsto g_1Xg_2^T$ of $\mathrm{SL}(2,\mathbb C)\times\mathrm{SL}(2,\mathbb C)$, whose real form $\mathrm{SO}(1,3)$ acts on the data on $r=R$ by Möbius maps. $\qquad\blacksquare$
 
 **What it is and what it is not.** This is the Kustaanheimo-Stiefel oscillator picture of the hydrogen shell $n=p+1$, with symmetry $\mathrm U(2)\times\mathrm U(2)$, the commutant of $T$ in $\mathrm U(4)$. The link between the hydrogen atom and a four-dimensional oscillator under a constraint, through the Kustaanheimo-Stiefel map, is due to Ikeda and Miyachi [24] and Boiteux [25], as Kibler and Negadi record [12]; the $\mathrm O(4)$ symmetry of hydrogen is treated by Bander and Itzykson [23] (records checked on Crossref and zbMATH; [12] read; for [23] to [25], full text not consulted). The action of $\mathrm{SO}(1,3)$ is a genuine geometric action, but on boundary data of the 2-sphere, not on $\mathbb R^3$, and it is not shown to arise from anything in the three-dimensional problem. The compact form $\mathrm{SU}(2)\times\mathrm{SU}(2)$ acts on the complexified data, not on the real light cone, and the realisation is not unitary for $L^2(w\,dx)$: the ratio of the $L^2(S^4)$ norm to the invariant norm of the datum depends on $l$ (Appendix A.8).
 
@@ -382,7 +495,7 @@ The $\mathrm{O}(4)$ that this suggests is a relabelling. If two $\mathrm{O}(4)$ 
 The code and data are archived at https://github.com/mik-tf/madelung-four-sphere (DOI: 10.5281/zenodo.24522163). The DOI is the concept DOI, valid for all versions. Every numerical statement in the paper is tested by a script in `code/`, and every prediction is a line `P<n>:` in `predictions.md` with the script that tests it.
 
 | Prediction | Script | What it checks |
-|----------|--------------------------------|------------------------------------------------------------|
+|-------------------|-------------------------------|--------------------------------------------------|
 | P1, P4 | `code/proofs_check.py` | symbolic checks of Steps 1 to 6 of Section 3.2 and of Theorem B (couplings, Kelvin as the pole swap, Eq. (25) as an identity) |
 | P2 | `code/circle_invariant_count.py` | independent count of $T$-invariant harmonic polynomials of degree $k$ on $\mathbb R^5=\mathbb C^2\times\mathbb R$, exact linear algebra: $1,1,4,4,9,9,16,16,25$ |
 | P3 | `code/spindle_spectrum.py` | numerical spindle spectrum against Eq. (25) of [1], $\mu=\tfrac13,\tfrac12,\tfrac23,1,2$ |
@@ -405,9 +518,21 @@ The five figures are made by `code/make_figures.py`, which reuses the data of th
 
 The checks cover the algebra and the numerics. They do not cover the functional analysis (Step 3 of Section 3.2, Appendix A.1, Appendix A.5) or the limit point and limit circle classification of Theorem B, which rest on the hand proofs. Details of the checks (error sizes, point counts) are in Appendix A.7.
 
+The Lean 4 development (Lean v4.36.0, core library only) is in the same repository; its README gives the build and check commands and maps each checked statement to its theorem.
+
+# Machine-checked Lean 4 verification {#sec.lean4 .unnumbered}
+
+The code repository holds a Lean 4 development that machine-checks the exact algebra behind Theorems A and B. It uses Lean v4.36.0 with the core library only, without Mathlib. It contains no unfinished proof, no trusted native evaluation and no axiom of its own: every theorem depends only on the three standard axioms of Lean (propositional extensionality, choice and quotient soundness), and the independent kernel replay checker accepts every module.
+
+*What is checked.* For Theorem A: the conformal weight of the lift; the factorisation of the eigenvalues of the conformal Laplacian and the couplings $Z_N=N(N+1)/(2R)$; stereographic projection onto the sphere and its conformal factor; the Kelvin transform as the pole swap; the invariance of the Kustaanheimo-Stiefel map under the circle; and the group sizes: the list of labels of group $N$ has length $\lfloor (N+1)/2\rfloor^2$ and no repeats, and this length agrees with the formula for the count of circle-invariant harmonics derived in Step 5 of Section 3.2. For Theorem B: the ladder index and the couplings of the deformed family; termination and parity of the Gegenbauer recursion; the limit point condition as an exact inequality; bounded scalar curvature exactly when $\rho^2=1$; the smoothness criteria for the spindle (smooth if and only if $\mu=\tfrac12$) and for the cone; and the Coulomb exponent.
+
+*What is assumed.* Smoothness is not defined inside the development: the two smoothness criteria take it as a proposition with two named hypotheses, that smoothness implies bounded scalar curvature and that the round case is smooth. The branching of the harmonics of $\mathrm{SO}(5)$ to $\mathrm{SO}(4)$ and the criterion that a summand carries a circle-invariant vector exactly when $j=2l$ (Step 5 (i) and (ii)) enter as the definition of the invariant count, and the scalar curvature formula of a warped product and the two metric forms ($\rho^2=4\mu^2$ for the spindle, $\mu^2$ for the cone) enter as definitions. The reduction of the radial problem to the Pöschl-Teller (Gegenbauer) form and the limit point and limit circle classification are not re-proved; the development checks the exact algebra that follows from them. The parameter $\mu$ is a rational number. Theorems C and D are not formalized, and the functional analysis is not checked.
+
+How to run the check, and a map from each statement above to the Lean theorem that proves it, are in the Lean README of the code repository (see Code and data availability). The Lean development changes no theorem, constant or threshold of the paper.
+
 # Use of AI {#sec.ai .unnumbered}
 
-Claude Opus 5.5, Claude Sonnet 5.5 and Claude Fable 5.2 (Anthropic) were used in November and December 2026, under the author's direction, for exploratory computation, derivations, code, checks, literature search and drafting.
+Claude Opus 5.5 (Anthropic), Claude Sonnet 5.5 (Anthropic) and Claude Fable 5.2 (Anthropic) were used in November and December 2026, under the author's direction, for exploratory computation, derivations, code, checks, literature search and drafting.
 
 # References {#sec.refs .unnumbered}
 
@@ -481,23 +606,37 @@ Claude Opus 5.5, Claude Sonnet 5.5 and Claude Fable 5.2 (Anthropic) were used in
 
 ## A.1 The whole spectrum of the Friedrichs realisation (Theorem B, item 3) {#sec.app-a1 .unnumbered}
 
-Fix $\mu>0$. Since $r^2w_\mu=R/(2\cosh^2(\mu\chi))$ is bounded and tends to $0$ at both ends, the form setting of Section 3.2, Step 3 (the Hardy bound, which gives $\int w_\mu\psi^2\le C\int|\nabla\psi|^2$, and the lift to $D^{1,2}_T(\mathbb R^4)$) goes through unchanged, and the problem is the form problem $\int|\nabla F|^2=\lambda\int\Omega_\mu^2F^2$ on $D^{1,2}_T(\mathbb R^4)$. Decompose it into the sectors $(j=2l,\ h\in\mathcal H_{l,l})$ of Section 3.2, Step 5. In a sector write $F=|u|^{-1}\mathcal W(\sigma)h$. The cross term $2\mathcal W\mathcal W'$ integrates to zero, so the $D^{1,2}$ norm is, up to a constant, the $H^1(\mathbb R)$ norm with mass $\kappa=(2l+1)/(2\mu)>0$, namely $\int(\mathcal W_\sigma^2+\kappa^2\mathcal W^2)\,d\sigma$, and the weight form is $R\lambda\int\operatorname{sech}^2(\sigma)\mathcal W^2\,d\sigma$. The generalised eigenproblem is equivalent to the spectrum of the Birman-Schwinger operator
+Fix $\mu>0$. Since $r^2w_\mu=R/(2\cosh^2(\mu\chi))$ is bounded and tends to $0$ at both ends, the form setting of Section 3.2, Step 3 (the Hardy bound, which gives $\int w_\mu\psi^2\le C\int|\nabla\psi|^2$, and the lift to $D^{1,2}_T(\mathbb R^4)$) goes through unchanged, and the problem is the form problem $\int|\nabla F|^2=\lambda\int\Omega_\mu^2F^2$ on $D^{1,2}_T(\mathbb R^4)$. Decompose it into the sectors $(j=2l,\ h\in\mathcal H_{l,l})$ of Section 3.2, Step 5. In a sector write $F=|u|^{-1}\mathcal W(\sigma)h$. The cross term $2\mathcal W\mathcal W'$ integrates to zero, so the $D^{1,2}$ norm is, up to a constant, the $H^1(\mathbb R)$ norm with mass $\kappa=(2l+1)/(2\mu)>0$, namely $\int(\mathcal W_\sigma^2+\kappa^2\mathcal W^2)\,d\sigma$, and the weight form is $R\lambda\int\mathrm{sech}^2(\sigma)\mathcal W^2\,d\sigma$. The generalised eigenproblem is equivalent to the spectrum of the Birman-Schwinger operator
 $$
-B=(-\partial^2+\kappa^2)^{-1/2}\,\operatorname{sech}^2(\sigma)\,(-\partial^2+\kappa^2)^{-1/2},
+B=(-\partial^2+\kappa^2)^{-1/2}\,\mathrm{sech}^2(\sigma)\,(-\partial^2+\kappa^2)^{-1/2},
 $$
-which is compact, because $\operatorname{sech}\sigma$ and $(\xi^2+\kappa^2)^{-1/2}$ both tend to $0$ at infinity (a product $f(x)g(p)$ of two such functions is compact). So each sector has discrete spectrum, and its eigenpairs are exactly the Pöschl-Teller ones, since the bound-state list of the Pöschl-Teller well is complete: $R\lambda=s(s+1)$ with $s=\kappa+n_r$. Finally $s\ge\kappa_l=(2l+1)/(2\mu)$ grows with $l$, so below any given $\lambda$ only finitely many sectors contribute, each with finitely many eigenvalues and multiplicity $2l+1$ in $m$. The direct sum over the sectors has compact resolvent, and its spectrum is exactly the list (3) of Theorem B. Only Step 3 of Section 3.2, the passage to a smooth compact manifold, needs $\mu=\tfrac12$.
+which is compact, because $\mathrm{sech}\,\sigma$ and $(\xi^2+\kappa^2)^{-1/2}$ both tend to $0$ at infinity (a product $f(x)g(p)$ of two such functions is compact). So each sector has discrete spectrum, and its eigenpairs are exactly the Pöschl-Teller ones, since the bound-state list of the Pöschl-Teller well is complete: $R\lambda=s(s+1)$ with $s=\kappa+n_r$. Finally $s\ge\kappa_l=(2l+1)/(2\mu)$ grows with $l$, so below any given $\lambda$ only finitely many sectors contribute, each with finitely many eigenvalues and multiplicity $2l+1$ in $m$. The direct sum over the sectors has compact resolvent, and its spectrum is exactly the list (3) of Theorem B. Only Step 3 of Section 3.2, the passage to a smooth compact manifold, needs $\mu=\tfrac12$.
 
 ## A.2 Lemma G: the resolvent kernel of the unit 4-sphere {#sec.app-a2 .unnumbered}
 
-**Lemma G.** Let $\nu=s(s+1)\notin\{(k+1)(k+2):k\ge0\}$ and $L_1=-\Delta+2$ on the unit $S^4$. Then $(L_1-\nu)^{-1}$ is the integral operator $(\mathcal G\Phi)(p)=\int_{S^4}\gamma_s(p\cdot q)\Phi(q)\,dv(q)$, with $\gamma_s$ as in Section 6.1. This is the case $N=4$ of [33]; we give the proof for completeness and for the constant.
+```{=latex}
+\begin{lemma}\label{lem:G}
+```
 
-*Proof.* (a) *The equation.* Put $w=(1+t)/2$. The zonal equation
+Let $\nu=s(s+1)\notin\{(k+1)(k+2):k\ge0\}$ and $L_1=-\Delta+2$ on the unit $S^4$. Then $(L_1-\nu)^{-1}$ is the integral operator $(\mathcal G\Phi)(p)=\int_{S^4}\gamma_s(p\cdot q)\Phi(q)\,dv(q)$, with $\gamma_s$ as in Section 6.1. This is the case $N=4$ of [33]; we give the proof for completeness and for the constant.
+
+```{=latex}
+\end{lemma}
+```
+
+<!-- statement
+id: G
+label: PROVED
+-->
+
+
+*Proof of Lemma \ref{lem:G}.* (a) *The equation.* Put $w=(1+t)/2$. The zonal equation
 $$
 (1-t^2)\gamma_s''-4t\gamma_s'+(\nu-2)\gamma_s=0\tag{A.1}
 $$
 becomes $w(1-w)F''+(2-4w)F'+(\nu-2)F=0$, Gauss's equation with $c=2$, $a+b+1=4$, $ab=(1-s)(s+2)=2-\nu$. So $\gamma_s=KF(1-s,s+2;2;w)$ solves (A.1) on $[-1,1)$, and the series converges for $|w|<1$, so $\gamma_s$ is real analytic on $[-1,1)$. For $\nu=0$, $\gamma_0=1/(8\pi^2(1-t))$ solves (A.1) directly. The two expressions of $\gamma_s$ in Section 6.1 agree because $P_s'(z)=\tfrac12s(s+1)F(1-s,s+2;2;(1-z)/2)$.
 
-(b) *Behaviour at $t=1$.* For $\operatorname{Re}(c-a-b)<0$ and $a,b\notin\{0,-1,\dots\}$, $F(a,b;c;w)\sim\Gamma(c)\Gamma(a+b-c)/(\Gamma(a)\Gamma(b))\,(1-w)^{c-a-b}$ as $w\to1^-$ (DLMF 15.4.23 [20], valid for complex $a,b$). Here $s$ is an integer only when $\nu=0$ or $\nu$ is an eigenvalue, so $1-s$ and $s+2$ are not in $\{0,-1,\dots\}$. With $\Gamma(s+2)=s(s+1)\Gamma(s)$ and $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$ one gets $\gamma_s(t)\sim1/(8\pi^2(1-t))$ and, the same way, $\gamma_s'(t)\sim1/(8\pi^2(1-t)^2)$.
+(b) *Behaviour at $t=1$.* For $\mathrm{Re}(c-a-b)<0$ and $a,b\notin\{0,-1,\dots\}$, $F(a,b;c;w)\sim\Gamma(c)\Gamma(a+b-c)/(\Gamma(a)\Gamma(b))\,(1-w)^{c-a-b}$ as $w\to1^-$ (DLMF 15.4.23 [20], valid for complex $a,b$). Here $s$ is an integer only when $\nu=0$ or $\nu$ is an eigenvalue, so $1-s$ and $s+2$ are not in $\{0,-1,\dots\}$. With $\Gamma(s+2)=s(s+1)\Gamma(s)$ and $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$ one gets $\gamma_s(t)\sim1/(8\pi^2(1-t))$ and, the same way, $\gamma_s'(t)\sim1/(8\pi^2(1-t)^2)$.
 
 (c) *Boundedness.* Near $p=q$, $1-p\cdot q\sim d^2/2$ with $d$ the geodesic distance, so $|\gamma_s(p\cdot q)|=O(d^{-2})$, which is integrable on $S^4$. By Schur's test $\mathcal G$ is bounded on $L^2(S^4)$.
 
@@ -565,11 +704,15 @@ The compact form $\mathrm{SU}(2)\times\mathrm{SU}(2)$ acts through $g_1Xg_2^T$, 
 
 # Version history {#sec.version-history .unnumbered}
 
+**Version 1.3.0 (12 December 2026).** A machine-checked Lean 4 development of the exact algebra behind Theorems A and B was added to the code repository, with the section Machine-checked Lean 4 verification describing what it checks and what it assumes. No theorem, constant or threshold changes. The front matter now follows the order Abstract, Keywords, Version line; the theorems are set in theorem environments with unchanged statements, operator names such as sech are set upright, the Use of AI line names the model maker, a connecting sentence follows the four-sphere figure, and a column of the code and data table is widened so it fits the page.
+
 **Version 1.2.1 (2 December 2026).** This version changes text only; no result changes. It corrects ten statements of version 1.2.0. (1) In the de Sitter remark, the radius is $a=\sqrt R$, as defined earlier in the paper, not $a=R$. (2) The remark said that the functions of group $N$ are the $T$-invariant solutions of the shift-symmetric equation; they span the $T$-invariant part of the level-$k$ solutions. The remark now says that this holds for every $N$, since the continuation of a harmonic polynomial of degree $k$ on $S^4_a$ is such a solution, and that the exact check for $N\le8$ was made with $a=1$. (3) The text no longer says that the $S^4$ picture "explains" the doubling $1,1,4,4,9,9$: it gives a geometric reading of it. (4) The checks of Theorem D did not all agree to $1.7\times10^{-13}$: the largest relative errors are $4.8\times10^{-13}$ for the Green's function, $6.6\times10^{-13}$ for the addition formula and $2.0\times10^{-12}$ for its explicit partial-wave form (Hopf identity); the figure $1.7\times10^{-13}$ is that of the first set of 24 pairs, and Appendix A.7 gives the error of each set. (5) The radii of the point pairs of the partial-wave check differ by a factor of more than $e^{0.4}\approx1.5$, not "at least $1.5$". (6) Appendix A.6 stated $G_Z>0$ for every $Z<0$; the correct statement, now also in the text, is $G_Z\ge0$ off the diagonal and $G_Z>0$ almost everywhere. (7) The scalar curvature of the cone in the proof of Theorem B is $(n-1)(n-2)(\rho^{-2}-1)/(R\theta^2)$ to leading order, not $(n-1)(n-2)(\rho^{-2}-1)/\theta^2$. (8) The proof of Theorem A said that Step 3 has independent checks; the checks of Appendix A.7 are of Steps 4, 5 and 6, and Step 3 rests on the hand proof. (9) Appendix A.7 stated that the addition formula for $N=1,\dots,4$ agrees to $8.5\times10^{-14}$; the shipped log gives $6.7\times10^{-14}$. (10) The description of the checks of Theorem D said all real $Z$ and every $N$; it now names the test values: seven values of $ZR$ off the spectrum and $Z=0$, at the radius $R=1.7$, and $N=1,\dots,8$ (also in predictions.md). Credits: the doubling $1,1,4,4,9,9$ was described earlier by Ostrovsky [17] (a group analogous to isospin, the projection an inversion in a sphere) and by Kitagawara and Barut [15] (an algebra with generalised commutation rules); credit is added wherever the doubling is mentioned, and the statement of what is new is limited to the $S^4$ conformal picture. Earlier closed-form Green's functions of the fish-eye member are credited to Demkov and Ostrovsky [1], Szmytkowski [30], Leonhardt [31] and Leonhardt and Philbin [32]; Lemma G is stated as the case $N=4$ of [33]. Wording: the first initial of Kitagawara in references [15] and [16] is Y., not M.; only the abstracts of [15, 16, 17] were read, and the references now say so; a new sentence states, consistent with Section 8 and with Theorem C, that the abstract of [15] says the $n+l$ degeneracy of the model is not associated with a representation of a finite-dimensional Lie algebra; the group sizes are given by the formula $\lfloor(N+1)/2\rfloor^2$ instead of the list $1,1,4,4,9,9$ in the discussion; the family of potentials is named the Lenz family, $-w_\mu^{-1}\Delta$ the Lenz operator, and the problem a Sturm problem; the coordinates $(y,t)$ and the stereographic coordinate $u$ are named in Section 3.3; internal labels in the references to the checks are replaced by section references; pairs with $r$ close to $r'$ are said to be left out of the check because the reference sum converges slowly there, replacing a remark on early runs; a front-matter description and a DOI for [29] are added; the references [30] to [33] are added. Added: the output logs `code/payoff_green_check.log` and `code/theorem_d_check.log`. Renames five of the check scripts to names that describe what they compute. Section 9, Reproducibility in version 1.2.0, is now headed Code and data availability; its archive sentence is reworded and placed first.
 
 **Version 1.2.0 (27 November 2026).** Adds a short remark after Proposition $\Gamma_N$ on the de Sitter consistency observation (new reference [29]), the de Sitter check script, the wording for reference [27], and the author ORCID and affiliation in the metadata. The results are unchanged.
 
 **Version 1.1.0 (26 November 2026).** Stable section keys on every heading. No other change of content.
+
+\enlargethispage{3\baselineskip}
 
 **Version 1.0.1 (25 November 2026).** The concept DOI is added to the paper, the README and the citation file.
 

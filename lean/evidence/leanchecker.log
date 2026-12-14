@@ -1,0 +1,27 @@
+LEANCHECKER_START 2026-12-12T21:45:57Z
+LEANCHECKER_COMMAND lake env leanchecker MadelungS4
+  wall 3.73 s, max rss 1275796 kB
+LEANCHECKER_MODULE MadelungS4 RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungS4.Axioms
+  wall 0.96 s, max rss 448880 kB
+LEANCHECKER_MODULE MadelungS4.Axioms RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungS4.Conformal
+  wall 1.56 s, max rss 475984 kB
+LEANCHECKER_MODULE MadelungS4.Conformal RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungS4.Counting
+  wall 1.82 s, max rss 466360 kB
+LEANCHECKER_MODULE MadelungS4.Counting RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungS4.Hopf
+  wall 1.38 s, max rss 471960 kB
+LEANCHECKER_MODULE MadelungS4.Hopf RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungS4.Kelvin
+  wall 1.12 s, max rss 455880 kB
+LEANCHECKER_MODULE MadelungS4.Kelvin RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungS4.Obstruction
+  wall 1.73 s, max rss 469860 kB
+LEANCHECKER_MODULE MadelungS4.Obstruction RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungS4.Spectrum
+  wall 1.50 s, max rss 465772 kB
+LEANCHECKER_MODULE MadelungS4.Spectrum RC=0
+LEANCHECKER_RC=0
+LEANCHECKER_END 2026-12-12T21:46:11Z

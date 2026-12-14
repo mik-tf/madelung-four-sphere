@@ -1,0 +1,64 @@
+AXIOMS_COMMAND lake env lean MadelungS4/Axioms.lean
+AXIOMS_START 2026-12-12T21:45:57Z
+'MadelungS4.hopf_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.hopf_x1_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.hopf_x2_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.hopf_x3_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.dpi_kills_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.dpi_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.lift_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.eigL_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.Z_from_eigL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.stereo_conformal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.omega_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.kelvin_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.kelvin_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.labels_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.labels_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.mem_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.index_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.Zmu_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.gseq_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.gpoly_even_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.gpoly_odd_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.all_limit_point_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.scal_bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.spindle_smooth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.cone_smooth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.coulomb_exponent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.kelvin_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.kelvinSign_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.kelvin_gegenbauer_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.stereo_on_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.harmonic_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.tInv_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.tInv_eq_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.mult_values' does not depend on any axioms
+'MadelungS4.Nmu_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.ladder_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MadelungS4.kappa_ge_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "nice -n 19 lake env lean MadelungS4/Axioms.lean"
+	User time (seconds): 0.30
+	System time (seconds): 0.19
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 472272
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 15569
+	Voluntary context switches: 257
+	Involuntary context switches: 3
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+AXIOMS_RC=0
+AXIOMS_END 2026-12-12T21:45:57Z

@@ -2,7 +2,7 @@
 
 Author: Michaël Perreault
 
-Version 1.2.1, 2026-12-03.
+Version 1.3.0, 2026-12-14.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24522163.svg)](https://doi.org/10.5281/zenodo.24522163)
 
@@ -41,6 +41,18 @@ It runs every script below and prints PASS or FAIL per prediction (about 3 minut
 | Figure layout | `python3 code/make_figures.py --check` | figure layout check (no overlaps, inside the canvas) |
 | de Sitter remark | `python3 code/ds4_de_sitter_check.py` | exact check of the de Sitter remark for N = 1 to 8 |
 
+## Machine-checked Lean 4 verification
+
+The folder [lean/](lean/README.md) holds a Lean 4 development (library `MadelungS4`) that machine-checks the exact algebra behind Theorems A and B: Lean v4.36.0, core library only (no Mathlib), no `sorry`, no `native_decide`, no axiom of its own (only `propext`, `Classical.choice`, `Quot.sound`), and the kernel replay checker `leanchecker` accepts every module.
+
+- Theorem A: `lift_weight`, `eigL_factor`, `Z_from_eigL`, `stereo_on_sphere`, `stereo_conformal`, `omega_chart`, `kelvin_horizontal`, `kelvin_height`, `kelvin_profile`, `hopf_x1_invariant` to `hopf_x3_invariant`, `labels_length` (group N has floor((N + 1)/2)^2 labels), `labels_nodup`, `harmonic_dim`, `tInv_eq_mult`.
+- Theorem B: `index_identity`, `Zmu_half`, `ladder_algebra`, `gseq_terminates`, `kappa_ge_one_iff`, `all_limit_point_iff`, `scal_bounded_iff`, `spindle_smooth_iff` (smooth iff mu = 1/2), `cone_smooth_iff`, `coulomb_exponent_iff`.
+- Assumed, as named hypotheses: smoothness implies bounded scalar curvature (`h_bdd`), and the round case is smooth (`h_round`). Not re-proved: the Poschl-Teller (Gegenbauer) reduction and the limit point classification. mu is rational. Theorems C and D are not formalized.
+
+```
+cd lean && lake build MadelungS4 MadelungS4.Axioms MadelungS4.Conformal MadelungS4.Counting MadelungS4.Hopf MadelungS4.Kelvin MadelungS4.Obstruction MadelungS4.Spectrum
+```
+
 ## Cite as
 
-Perreault, M. The Demkov-Ostrovsky Madelung model as the circle-invariant conformal Laplacian of the round 4-sphere, version 1.2.1. https://github.com/mik-tf/madelung-four-sphere (DOI: [10.5281/zenodo.24522163](https://doi.org/10.5281/zenodo.24522163) (all versions; v1.0 is [10.5281/zenodo.24522164](https://doi.org/10.5281/zenodo.24522164))). See [CITATION.cff](CITATION.cff).
+Perreault, M. The Demkov-Ostrovsky Madelung model as the circle-invariant conformal Laplacian of the round 4-sphere, version 1.3.0. https://github.com/mik-tf/madelung-four-sphere (DOI: [10.5281/zenodo.24522163](https://doi.org/10.5281/zenodo.24522163) (all versions; v1.0 is [10.5281/zenodo.24522164](https://doi.org/10.5281/zenodo.24522164))). See [CITATION.cff](CITATION.cff).

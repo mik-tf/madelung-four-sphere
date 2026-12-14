@@ -1,0 +1,5 @@
+name = "MadelungS4"
+defaultTargets = ["MadelungS4"]
+
+[[lean_lib]]
+name = "MadelungS4"

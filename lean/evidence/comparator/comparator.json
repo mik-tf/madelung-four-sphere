@@ -1,0 +1,54 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MadelungS4.hopf_norm",
+    "MadelungS4.hopf_x1_invariant",
+    "MadelungS4.hopf_x2_invariant",
+    "MadelungS4.hopf_x3_invariant",
+    "MadelungS4.dpi_kills_orbit",
+    "MadelungS4.dpi_norm",
+    "MadelungS4.lift_weight",
+    "MadelungS4.eigL_factor",
+    "MadelungS4.Z_from_eigL",
+    "MadelungS4.stereo_conformal",
+    "MadelungS4.omega_chart",
+    "MadelungS4.kelvin_horizontal",
+    "MadelungS4.kelvin_height",
+    "MadelungS4.labels_length",
+    "MadelungS4.labels_nodup",
+    "MadelungS4.mem_labels",
+    "MadelungS4.index_identity",
+    "MadelungS4.Zmu_half",
+    "MadelungS4.gseq_terminates",
+    "MadelungS4.gpoly_even_parity",
+    "MadelungS4.gpoly_odd_parity",
+    "MadelungS4.all_limit_point_iff",
+    "MadelungS4.scal_bounded_iff",
+    "MadelungS4.spindle_smooth_iff",
+    "MadelungS4.cone_smooth_iff",
+    "MadelungS4.coulomb_exponent_iff",
+    "MadelungS4.kelvin_profile",
+    "MadelungS4.kelvinSign_eq",
+    "MadelungS4.kelvin_gegenbauer_parity",
+    "MadelungS4.stereo_on_sphere",
+    "MadelungS4.harmonic_dim",
+    "MadelungS4.tInv_closed",
+    "MadelungS4.tInv_eq_mult",
+    "MadelungS4.mult_values",
+    "MadelungS4.Nmu_half",
+    "MadelungS4.ladder_algebra",
+    "MadelungS4.kappa_ge_one_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}
