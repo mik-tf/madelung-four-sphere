@@ -1,8 +1,8 @@
 # The Demkov-Ostrovsky Madelung model as the circle-invariant conformal Laplacian of the round 4-sphere
 
-Author: Michaël Perreault
+Author: Michaël Perreault (Independent researcher, ORCID https://orcid.org/0009-0003-0017-7658)
 
-Version 1.3.0, 2026-12-14.
+Version 1.4, 2026-12-20.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24522163.svg)](https://doi.org/10.5281/zenodo.24522163)
 
@@ -55,4 +55,4 @@ cd lean && lake build MadelungS4 MadelungS4.Axioms MadelungS4.Conformal Madelung
 
 ## Cite as
 
-Perreault, M. The Demkov-Ostrovsky Madelung model as the circle-invariant conformal Laplacian of the round 4-sphere, version 1.3.0. https://github.com/mik-tf/madelung-four-sphere (DOI: [10.5281/zenodo.24522163](https://doi.org/10.5281/zenodo.24522163) (all versions; v1.0 is [10.5281/zenodo.24522164](https://doi.org/10.5281/zenodo.24522164))). See [CITATION.cff](CITATION.cff).
+Perreault, M. The Demkov-Ostrovsky Madelung model as the circle-invariant conformal Laplacian of the round 4-sphere, version 1.4. https://github.com/mik-tf/madelung-four-sphere (DOI: [10.5281/zenodo.24522163](https://doi.org/10.5281/zenodo.24522163) (all versions; v1.0 is [10.5281/zenodo.24522164](https://doi.org/10.5281/zenodo.24522164))). See [CITATION.cff](CITATION.cff).
